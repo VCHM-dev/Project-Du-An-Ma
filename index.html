@@ -6842,7 +6842,7 @@ function runUI(m){
     return`<span class="sim-npc-mini">${nImg?`<img src="${nImg}" alt="${esc(n.n)}">`:'<span>👤</span>'}${esc(n.n)} <b>${m.bond[n.id]}</b></span>`;
   }).join('');
   const cwList=typeof CROSS_WORLD_LINKS!=='undefined'?CROSS_WORLD_LINKS:[];
-  const cwStrip=(m.cwActive&&m.cwActive.length)?`<div class="bt" style="margin-top:5px"><span class="mu">🌌 Cộng Hưởng Liên Giới:</span>${m.cwActive.map(lid=>{const lk=cwList.find(x=>x.id===lid);const done=m.cwDone&&m.cwDone[lid];return`<span class="sim-cw-tag ${done?'on':''}" title="${esc(lk&&lk.desc||'')}">${lk?lk.ic||'🌌':'🌌'} ${esc(lk?lk.n:lid)}${done?' ✓':''}</span>`}).join('')}</div>`:'';
+  const cwStrip=(m.cwActive&&m.cwActive.length)?`<div class="bt" style="margin-top:5px"><span class="mu">🌌 Cộng Hưởng Liên Giới:</span>${m.cwActive.map(lid=>{const lk=cwList.find(x=>x.id===lid);const done=m.cwDone&&m.cwDone[lid];return`<span class="sim-cw-tag ${done?'on':''}" title="${esc((lk&&(lk.effectDesc||lk.desc))||'')}">${lk?lk.ic||'🌌':'🌌'} ${esc(lk?lk.n:lid)}${done?' ✓':''}</span>`}).join('')}</div>`:'';
   const statusStrip=`<div class="pn" style="padding:9px 12px">
     ${m.spSaveMsg?`<div class="ok" style="margin-bottom:6px">✨ <b>${esc(sp.name)}</b> đã kích hoạt <b>Linh Châu Hộ Mệnh</b> cứu ngươi khỏi tử kiếp «${esc(m.spSaveMsg)}»!</div>`:''}
     <div class="row" style="flex-wrap:wrap;gap:8px"><span>Thể trạng: <b class="${m.st==='ok'?'ok':'bad'}">${SL[m.st]}</b></span><span class="mu">Túi (${m.bag.length}/8): ${m.bag.map(bn).join(', ')||'trống'}</span></div>
@@ -6917,17 +6917,18 @@ function simModalHTML(){
   if(!ui.simModal||!s)return'';
   if(ui.simModal==='codex'){
     const cod=s.simCodex||{endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{},crossLinks:{}},endMap=cod.endings||{},cwMap=cod.crossLinks||{};
+    const cwCount=v=>typeof v==='number'?v:(v&&v.count)||0;
     const cnt=SIM_ENDINGS.filter(e=>endMap[e.id]).length,pct=Math.round(cnt/Math.max(1,SIM_ENDINGS.length)*100);
     const cwAll=typeof CROSS_WORLD_LINKS!=='undefined'?CROSS_WORLD_LINKS:[];
-    const cwCnt=cwAll.filter(lk=>cwMap[lk.id]&&cwMap[lk.id].count>0).length;
-    const tab=ui.codexTab==='links'?'links':'endings';
-    const tabsH=`<div class="bt" style="margin:8px 0 4px"><button class="chip ${tab==='endings'?'on':''}" data-a="sim_ctab" data-x="endings">🏆 ${SIM_ENDINGS.length} Kết Cục (${cnt}/${SIM_ENDINGS.length})</button><button class="chip ${tab==='links'?'on':''}" data-a="sim_ctab" data-x="links">🌌 Liên Kết Đa Thế Giới (${cwCnt}/${cwAll.length||8})</button></div>`;
+    const cwCnt=cwAll.filter(lk=>cwCount(cwMap[lk.id])>0).length;
+    const tab=(ui.codexTab==='cross'||ui.codexTab==='links')?'cross':'endings';
+    const tabsH=`<div class="bt" style="margin:8px 0 4px"><button class="chip ${tab==='endings'?'on':''}" data-a="sim_ctab" data-x="endings">🏆 ${SIM_ENDINGS.length} Kết Cục (${cnt}/${SIM_ENDINGS.length})</button><button class="chip ${tab==='cross'?'on':''}" data-a="sim_ctab" data-x="cross">🌌 Liên Kết Đa Thế Giới (${cwCnt}/${cwAll.length||8})</button></div>`;
     let bodyH='';
-    if(tab==='links'){
+    if(tab==='cross'){
       const cwCards=cwAll.map(lk=>{
-        const doneInfo=cwMap[lk.id],activated=!!(doneInfo&&doneInfo.count>0);
-        const reqList=lk.reqEndings||[],reqOk=reqList.every(eid=>!!endMap[eid]);
-        const stBadge=activated?`<span class="c-bdg on">✨ Đã Kích Hoạt${doneInfo.count>1?' ('+doneInfo.count+'×)':''}</span>`:reqOk?`<span class="c-bdg" style="border-color:#c084fc;color:#e9d5ff">🔓 Đã Mở Khóa</span>`:`<span class="c-bdg">🔒 Chưa Mở Khóa</span>`;
+        const cntDone=cwCount(cwMap[lk.id]),activated=cntDone>0;
+        const reqList=lk.reqEndings||[],reqOk=reqList.some(eid=>!!endMap[eid]);
+        const stBadge=activated?`<span class="c-bdg on">✨ Đã Kích Hoạt${cntDone>1?' ('+cntDone+'×)':''}</span>`:reqOk?`<span class="c-bdg" style="border-color:#c084fc;color:#e9d5ff">🔓 Đã Mở Khóa</span>`:`<span class="c-bdg">🔒 Chưa Mở Khóa</span>`;
         const npcImg=lk.npc&&typeof SIM_NPC_IMG!=='undefined'&&SIM_NPC_IMG[lk.npc];
         const av=npcImg?`<img class="sim-npc-av" src="${npcImg}" alt="${esc(lk.charName||'')}" style="width:44px;height:44px">`:`<div class="sim-npc-av sim-npc-av-fb" style="width:44px;height:44px">🌌</div>`;
         const reqNames=reqList.map(eid=>{const eo=SIM_ENDINGS.find(x=>x.id===eid);return eo?(eo.ic||'')+' '+eo.n:eid;}).join(', ')||lk.fromLabel||'—';
@@ -6937,7 +6938,7 @@ function simModalHTML(){
           <div style="display:flex;align-items:center;gap:8px">${av}<div style="min-width:0"><div style="font-size:12px"><b>${esc(lk.charName||'Hư Ảnh Cổ Nhân')}</b></div><div class="mu" style="font-size:11px">${esc(lk.charTitle||'')}</div></div></div>
           <div class="mu" style="font-size:11px">📜 Yêu cầu kết cục: <b>${esc(reqNames)}</b></div>
           <div class="mu" style="font-size:11px">🌍 Thế giới cộng hưởng: <b>${esc(tgtNames)}</b></div>
-          <div class="mu" style="font-size:11.5px;line-height:1.38">${reqOk||activated?esc(lk.desc||''):'🔒 Mở khóa kết cục tiền đề để thấu thị bí mật liên giới này.'}</div>
+          <div class="mu" style="font-size:11.5px;line-height:1.38">${reqOk||activated?esc(lk.effectDesc||lk.desc||''):'🔒 Mở khóa kết cục tiền đề để thấu thị bí mật liên giới này.'}</div>
         </div>`;
       }).join('');
       bodyH=`<div class="mu" style="margin-top:6px">Đạt các Kết Cục tại một thế giới sẽ gieo mầm nhân quả sang thế giới khác, mở khóa <b>Cơ Duyên Liên Giới</b> và lựa chọn ẩn đặc biệt.</div><div class="sim-cw-grid">${cwCards||'<div class="mu">Chưa có dữ liệu liên kết đa thế giới.</div>'}</div>`;
