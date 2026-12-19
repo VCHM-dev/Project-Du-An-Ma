@@ -5114,7 +5114,7 @@ const CH=[
 const FS={tando:['Tàn Đồ Cổ trong tay ngươi chợt sáng, chỉ ra điểm yếu của cục diện',150],thieunu:['Thiếu nữ áo trắng năm xưa nay đã thành đại năng, đứng ra bảo hộ ngươi',140],thuhuyet:['Ngươi nhận ra kẻ thù cũ Huyết Ma Tông và phản kích bất ngờ',140],dihoa:['Dị Hỏa trong người cộng hưởng, thiêu rụi mọi trở ngại',150],madao:['Ma công trong người bộc phát, nghiền ép đối thủ',150],truyenthua:['Truyền thừa cổ mộ đáp lại, ban cho ngươi một đạo cảm ngộ',150],khaitong:['Môn đồ do ngươi lập nên kịp thời kéo đến trợ giúp',140],nguyetduyen:['Đạo lữ Lãnh Nguyệt xuất hiện đúng lúc, song kiếm hợp bích',150],kiemdao:['Kiếm ý y bát của lão tổ tự động hộ thể',150],thieuchu:['Ý chí Phế Sài Từ Hôn bùng cháy, ngươi quyết không chịu khuất phục',135],kiemmo:['Kiếm ý Thượng Cổ Kiếm Mộ cộng hưởng, chém tan chướng ngại',155],tienma:['Chiến ý từ Tiên Ma Cổ Chiến Trường thức tỉnh trong thức hải',165],cw_thanhlien:['Thanh Liên Kiếm Ấn bùng phát kiếm quang vượt giới',175],cw_doson:['Yêu Thánh Mật Ước dẫn động linh khí Thanh Khâu hộ thể',165],cw_matu:['Ma Uyên Ấn Ký chấn nhiếp quần ma mở đường',180],cw_thugioi:['Thiên Đạo Chú Ấn soi rọi nhân quả phá giải hung cục',185],cw_docco:['Nghịch Thiên Kiếm Tâm hóa kén thành phong, chém tan trói buộc',175],cw_phuonghoang:['Phượng Hoàng Niết Bàn chi hỏa thiêu rụi tai ương',180],cw_nguyetlu:['Nguyệt Hoa Tỏa Mệnh nối duyên luân hồi trợ chiến',180],cw_haunhan:['Cổ Tông Tín Vật triệu hồi hộ pháp truyền thừa',170]};
 const HN={ngo:'Ngộ tính',tam:'Tâm cảnh',van:'Khí vận',body:'Thể chất cấp',root:'Linh căn cấp'};
 const hLabel=k=>HN[k.match(/[a-z]+/)[0]]+' ≥ '+k.match(/[0-9]+/)[0];
-function hOk(k){if(k[0]==='F')return!!(s.sim&&s.sim.flags&&s.sim.flags[k.slice(1)]);const a=characterStatsService.compute(s).attr,n=+k.match(/[0-9]+/)[0],t=k[0];return t==='n'?a.ngo>=n:t==='t'?a.tam>=n:t==='v'?a.van>=n:t==='b'?s.body>=n:s.root>=n}
+function hOk(k){if(k==='CW')return true;if(k[0]==='F')return!!(s.sim&&s.sim.flags&&s.sim.flags[k.slice(1)]);const a=characterStatsService.compute(s).attr,n=+k.match(/[0-9]+/)[0],t=k[0];return t==='n'?a.ngo>=n:t==='t'?a.tam>=n:t==='v'?a.van>=n:t==='b'?s.body>=n:s.root>=n}
 const bn=b=>b.k==='i'?ID[b.id].n:QD[b.id].n,TG=m=>'【Năm '+m.age+' tuổi】',hs=(m,f)=>m.pick.some(t=>TD[t].f===f);
 const worldOf=id=>SIM_WORLDS.find(w=>w.id===id)||SIM_WORLDS[0],originOf=id=>SIM_ORIGINS.find(o=>o.id===id)||SIM_ORIGINS[0];
 const sfm=m=>Math.min(1.8,Math.min(1,...m.pick.map(t=>TD[t].sf||1))*worldOf(m.world).riskMul*originOf(m.origin).riskMul*(m.world==='yeu'&&m.flags&&m.flags.cw_doson?.85:1));
@@ -5652,6 +5652,7 @@ const spiritService={
       if(cn||st>=cal.th)return'<b>✨ Lựa chọn thứ 3 đã mở khóa!</b> Đây là phương án vượt Kiếp Nạn chắc chắn 100%, đừng bỏ lỡ!';
       return'Kiếp Nạn hiểm ác! Phương án «<b>'+esc(c.o[cal.r][0])+'</b>» thuận với thiên cơ hơn (tỷ lệ vượt cao hơn hẳn).';
     }
+    if(c.cw)return'<b>🌌 Mạch Liên Kết Đa Thế Giới đã cộng hưởng!</b> Chọn lựa chọn thứ 3 để nhận trọn truyền thừa &amp; bí mật vượt giới.';
     if(c.h&&hOk(c.h[0]))return'<b>✨ Phát hiện Lựa Chọn Ẩn!</b> Điều kiện đã thỏa mãn — chọn ngay phương án thứ 3 để thu đại cơ duyên.';
     if(Array.isArray(c.o)&&c.o.length>=2){
       const r0=c.o[0][4]||0,r1=c.o[1][4]||0;
@@ -11864,7 +11865,7 @@ const A={
   sim_w:x=>rewardIntegrationService.setWorld(s,x),sim_o:x=>rewardIntegrationService.setOrigin(s,x),
   sim_rw:x=>rewardIntegrationService.rewind(s,x),
   sim_codex:()=>{ui.simModal=ui.simModal==='codex'?null:'codex'},
-  sim_ctab:x=>{ui.codexTab=x==='cross'?'cross':'endings'},
+  sim_ctab:x=>{ui.codexTab=(x==='links'||x==='cross')?'links':'endings'},
   sim_chron:x=>{const id=x||((s.simChron&&s.simChron[0]&&s.simChron[0].id)||'');ui.simModal={type:'chron',id};ui.simChronId=id},
   sim_mcls:()=>{ui.simModal=null},
   sim_tlflt:x=>{ui.simTlFlt=x==='key'?'key':'all'},
