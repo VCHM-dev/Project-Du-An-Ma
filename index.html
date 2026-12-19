@@ -6675,12 +6675,13 @@ function simModalHTML(){
     }).join('');
     return`<div class="modal-bg" data-a="sim_mcls"><div class="modal-box sim-chron-box" data-a="noop"><div class="row" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">📖 Đồ Giám Kết Cục Chư Thiên (${cnt}/${SIM_ENDINGS.length})</h3><button data-a="sim_mcls">✕</button></div><div class="bar"><i style="width:${pct}%"></i></div><div class="mu" style="margin-top:6px">Mỗi kết cục mở lần đầu thưởng vĩnh viễn <b>+1% Đạo Quả</b> &amp; <b>+1 Khí Vận</b> (mốc 4/8/12 thưởng thêm Linh Thạch &amp; Ngộ Đạo Sa). Đã tích lũy: <b class="ok">+${cnt}% Đạo Quả</b> · Thế giới: ${Object.keys(cod.worlds||{}).length}/${SIM_WORLDS.length} · Khai cục: ${Object.keys(cod.origins||{}).length}/${SIM_ORIGINS.length} · Hồi Tố: ${cod.totalRewinds||0}.</div><div class="sim-codex-grid">${cards}</div></div></div>`;
   }
-  if(ui.simModal&&ui.simModal.type==='chron'){
+  if(ui.simModal==='chron'||(ui.simModal&&ui.simModal.type==='chron')){
     const chrons=s.simChron||[];
     if(!chrons.length)return`<div class="modal-bg" data-a="sim_mcls"><div class="modal-box" data-a="noop"><div class="row" style="align-items:center"><h3 style="margin:0">📜 Biên Niên Sử Chư Thiên</h3><button data-a="sim_mcls">✕</button></div><p class="mu">Chưa có biên niên sử nào. Hoàn tất và nhận thưởng một kiếp mô phỏng để lưu lại!</p></div></div>`;
-    const cur=chrons.find(c=>c.id===ui.simModal.id)||chrons[0];
+    const selId=(ui.simModal&&ui.simModal.id)||ui.simChronId,cur=chrons.find(c=>c.id===selId)||chrons[0];
+    const gLabel=c=>c.g||GR[c.gi]||'?';
     const wObj=SIM_WORLDS.find(w=>w.id===cur.world)||SIM_WORLDS[0],oObj=SIM_ORIGINS.find(o=>o.id===cur.origin)||SIM_ORIGINS[0],edObj=SIM_ENDINGS.find(e=>e.id===cur.ending);
-    const tabs=chrons.map(c=>{const w=SIM_WORLDS.find(x=>x.id===c.world);return`<button class="chip ${c.id===cur.id?'on':''}" data-a="sim_chron" data-x="${esc(c.id)}">${w?w.ic:''} ${GR[c.gi]||'?'} · ${c.age}t</button>`}).join('');
+    const tabs=chrons.map(c=>{const w=SIM_WORLDS.find(x=>x.id===c.world);return`<button class="chip ${c.id===cur.id?'on':''}" data-a="sim_chron" data-x="${esc(c.id)}">${w?w.ic:''} ${esc(gLabel(c))} · ${c.age}t</button>`}).join('');
     const tl=(cur.highlights||[]).map(it=>{
       if(typeof it==='string')return`<div class="sim-tl-item tl-normal">${esc(it)}</div>`;
       return`<div class="sim-tl-item tl-${esc(it.kind||'normal')}"><b>Năm ${it.age} tuổi:</b> ${esc(it.text||'')}</div>`;
@@ -6690,9 +6691,9 @@ function simModalHTML(){
       <div class="sim-chron-tabs">${tabs}</div>
       <div class="sim-banner" style="--wc:${wObj.c||'#38bdf8'}">${simWorldImg(wObj,'sim-banner-img')}<div class="sim-banner-ov"><div class="sim-banner-top"><div class="sim-banner-meta"><b>${wObj.ic||''} ${esc(wObj.n||wObj.id)}</b><span class="c-bdg">${oObj.ic||''} ${esc(oObj.n||oObj.id)}</span></div>${edObj?`<span class="c-bdg on">${edObj.ic||''} ${esc(edObj.n)}</span>`:''}</div><div class="mu" style="font-size:11.5px">${new Date(cur.t).toLocaleString('vi-VN')}</div></div></div>
       <div class="sim-chron-kpis">
-        <div class="kt-kpi"><span>Hạng &amp; Điểm</span><b>${GR[cur.gi]||'?'} · ${cur.score||0}</b></div>
+        <div class="kt-kpi"><span>Hạng &amp; Điểm</span><b>${esc(gLabel(cur))} · ${cur.score||0}</b></div>
         <div class="kt-kpi"><span>Đỉnh Cảnh Giới</span><b>${REALMS[cur.peakRl||0]}</b></div>
-        <div class="kt-kpi"><span>Tuổi Thọ</span><b>${cur.age}/${cur.life}</b></div>
+        <div class="kt-kpi"><span>Tuổi Thọ</span><b>${cur.age}${cur.life?'/'+cur.life:' tuổi'}</b></div>
         <div class="kt-kpi"><span>Hồi Tố Đã Dùng</span><b>${cur.rewinds||0} lần</b></div>
       </div>
       <div class="sim-tl">${tl||'<div class="mu">Không có ghi chép nổi bật.</div>'}</div>
