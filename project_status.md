@@ -1,12 +1,17 @@
 # PROJECT STATUS — MÔ PHỎNG NHÂN SINH: NHÂN VẬT CHÍNH
 
-> **Phiên bản hiện tại:** v5.81 (`index.html`)  
+> **Phiên bản hiện tại:** v5.82 (`index.html`)  
 > **Cập nhật lần cuối:** 2026-12-19  
 > **File chạy chính:** `index.html`  
 
 ---
 
 ## 1. ĐÃ HOÀN THÀNH (DONE)
+- **v5.82 — Sự Kiện Liên Kết Đa Thế Giới, Cân Bằng Sức Mạnh & Lên Cấp, Tinh Gọn Di Sản Kim Thủ Chỉ:**
+  - **8 Mạch Liên Kết Đa Thế Giới (`CROSS_WORLD_LINKS`, `crossLinksForWorld`, `crossLinkUnlocked`, `s.simCodex.crossLinks`, `ACH.sim_cross`):** Các Kết Cục đã mở khóa ở thế giới trước nay kích hoạt nhân quả xuyên không sang thế giới mới (*Thanh Liên Kiếm Đế, Đồ Sơn Thanh, Thái Cổ Ma Tổ Tàn Hồn, Thủ Giới Nhân, Độc Cô Tàn, Hỏa Phượng Cổ Thánh, Nguyệt Hoa Tiên Đế, Hậu Nhân Đạo Thống*) kèm dấu ấn `cw_*`, hiệu ứng thực chiến/sinh tồn/kiếp nạn riêng, Đồ Giám Mạch Liên Giới (`sim_ctab`) và thành tựu `sim_cross`.
+  - **Cân Bằng Sức Mạnh & Tốc Độ Lên Cấp (`characterStatsService.compute`, `rtService.xpPerSec`, `cultivationService`):** Điều chỉnh đường cong `realmMul` (`1.98^realm × (1+layer×0.085)`), `flatMul` (`1.80^realm`), Ngưỡng Giảm Dần Đạo Quả `effGf` (mốc mềm `0.60`), `daoMul` (`0.55`), `lucB/thuB/tocB/hp/mp` (`0.75`), `tc` (`0.65`), nhu cầu Tu Vi `need` (`2.56^realm × (1+layer×0.42)`), `train`, `xpPerSec`, `kiapChance` và ngưỡng Phi Thăng `95.000 / 85`.
+  - **Tinh Gọn Di Sản Kim Thủ Chỉ (Bỏ Chọn Tu Vi):** Loại bỏ di sản cộng trực tiếp Tu Vi (`xp`) khỏi `finish()`, `claim()` và `migrate()`; giữ 3 di sản tinh gọn (Đạo Quả có trần `2.0`, Tinh Thần/Ngộ Đạo & Bảo Hiểm Đột Phá `pb`, Kỳ Vật & Linh Thú kèm Linh Thạch).
+  - **Quản Trị & Trợ Lý (`vAdmin`, `spiritService`):** Hiển thị `effGf` bên cạnh `gfBuff` gốc, bổ sung nút `ad_sim_cw` & `ad_sim_cw_all` trong Admin, cập nhật `GUIDE_DATA` và `spiritService` cho v5.82.
 - **v5.81 — Đại Tu Kim Thủ Chỉ (Nhịp 2): Chư Thiên Mô Phỏng, Hồi Tố Thời Gian, Đồ Giám Kết Cục & Giao Diện Trực Quan:**
   - **Chư Thiên Mô Phỏng (`SIM_WORLDS`, `SIM_ORIGINS`, `TH[13]`, `WORLD_EVT`, `CH`):** Bổ sung 4 Thế Giới (*Phàm Nhân Tu Tiên Giới, Thượng Cổ Kiếm Vực, Vạn Yêu Hắc Ám Kỷ, Tiên Ma Cổ Chiến Trường*) và 4 Khai Cục (*Tán Tu Phàm Trần, Phế Sài Từ Hôn, Kiếm Tông Tạp Dịch, Chuyển Thế Lão Quái*), mở rộng bậc mô phỏng lên trọn vẹn 14 Cảnh Giới (`TH[0..13]`), thêm 12 Sự Kiện Thế Giới (`WORLD_EVT`) & 2 chuỗi 3 hồi (`c_kiemmo`, `c_tienma`).
   - **⏳ Hồi Tố Thời Gian & Đồ Giám 12 Kết Cục (`takeSnap`, `rewind`, `SIM_ENDINGS`, `s.simCodex`, `s.simChron`):** Lưu checkpoint xuyên suốt kiếp mô phỏng (1–3 lượt hồi tố/kiếp tùy cấp KT & có thể cứu tử vong sớm `canRewindDeath`); mở khóa Đồ Giám 12 Kết Cục với thưởng vĩnh viễn + Biên Niên Sử lưu hành trình và sao chép truyện; thêm thành tựu `sim_rewind`, `sim_codex`.

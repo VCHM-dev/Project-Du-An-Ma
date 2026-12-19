@@ -590,7 +590,7 @@ button.ab-sm{padding:4px 8px;font-size:11.5px}
 .trb-btn.gold{border-color:#fbbf24;background:linear-gradient(135deg,rgba(245,158,11,.28),rgba(217,119,6,.16));color:#fef08a}
 </style></head><body><div id="bg-scene" aria-hidden="true"></div><div id="wp"></div><div id="ptc" aria-hidden="true"></div><header><div class="hr"><div class="htl"><h1>☯ MÔ PHỎNG NHÂN SINH</h1><div id="bgm"></div></div><div id="sys"></div></div><div id="sb"></div></header><nav id="nav" aria-label="Điều hướng chính"></nav><main><div id="app"></div></main><div id="apo" data-a="uic"></div><aside id="ap" role="dialog" aria-label="Thiết lập giao diện"></aside><div id="ts" aria-live="polite"></div><div id="adm-auth"></div><div id="guide-layer"></div><div id="hover-tip" class="hover-tip"></div><div id="det-modal"></div><div id="spirit-layer"></div>
 <script>
-const APP_VERSION='5.81';
+const APP_VERSION='5.82';
 const GUIDE_DATA={
   onboardingSteps:[
     {tab:'char',selector:'.st',title:'1. Nhân Vật & Chỉ Số Thực Chiến',desc:'Gồm 6 thuộc tính gốc phân tách vai trò (Thể: HP/Thủ, Linh: Lực/Tốc/MP, Ngộ: Xuyên giáp, Thần: ST Bạo kích, Tâm: Thủ/Đột phá, Vận: Bạo kích/Né tránh) và 8 chỉ số thực chiến có Ngưỡng Giảm Dần mượt mà.'},
@@ -600,12 +600,20 @@ const GUIDE_DATA={
     {tab:'craft',selector:'#app .pn',title:'5. Bách Nghệ (Luyện Đan, Luyện Khí, Tinh Luyện & Trận Pháp)',desc:'Chế tạo đan dược thực chiến, rèn Thần binh, Nâng phẩm chất, Tinh luyện trang bị (+1 → +10), Dung luyện 3 đổi 1 lên bậc, khắc Trận Bàn và ôn dưỡng Bản Mệnh Pháp Bảo (+1 đến +10).'},
     {tab:'sect',selector:'#app .pn',title:'6. Bản Đồ Sơn Môn Isometric & Khai Tông Lập Phái',desc:'Gia nhập 1 trong 4 Đại Thế Lực để dạo bước trên Bản Đồ Sơn Môn 2.5D trầm huyền bí (có Đạo Lữ & Linh Thú dạo quanh), nhận Ủy Thác động, tỷ thí Khảo Hạch thăng bậc trên Đấu Trường Thực Chiến và đổi Bảo Vật Trấn Tông độc quyền. Từ Nguyên Anh có thể Khai Tông Lập Phái!'},
     {tab:'comp',selector:'.pt-wrap',title:'7. Đồng Hành (5 Linh Thú Tầm Bảo, Đa Đạo Lữ & Hợp Kích 2D)',desc:'Thu phục đủ 5 Linh Thú Ngũ Hành (gồm Huyền Minh Băng Giao), phái Linh Thú dự bị đi Tầm Bảo; kết duyên tự do cả 6 Đạo Lữ, trò chuyện Thiên Cơ AI và tung Tuyệt Kỹ Hợp Kích [T] cùng Chính Đạo Lữ trên Đấu Trường 2D!'},
-    {tab:'kt',selector:'[data-a="sim"]',title:'8. Kim Thủ Chỉ — Bàn Tay Vàng Nghịch Thiên',desc:'Không tiêu hao thọ nguyên Bản thể! Kết thúc kiếp mô phỏng (đạt hạng S+ được chọn 2 di sản) để Truyền Thừa Tu Vi, tích lũy Đạo Quả (+% toàn chỉ số, -% Uy Áp Cảnh Giới) và Tẩy Cốt nâng Linh Căn/Đạo Thể.'},
+    {tab:'kt',selector:'[data-a="sim"]',title:'8. Kim Thủ Chỉ — Bàn Tay Vàng Nghịch Thiên',desc:'Không tiêu hao thọ nguyên Bản thể và không cộng trực tiếp Tu Vi! Kết thúc kiếp mô phỏng để chọn 1 trong 3 Di Sản tinh gọn (Đạo Quả có Ngưỡng Giảm Dần effGf, Tẩy Cốt, Bảo Vật/Linh Thú), đồng thời mở khóa 8 Mạch Liên Kết Đa Thế Giới giữa các kiếp.'},
     {tab:'adv',selector:'[data-a="adv"]',title:'9. Đấu Trường Thực Chiến, Vạn Kiếp Tháp Tam Biến & Đua Tàn Ảnh Liên Giới',desc:'Chiến đấu trên Đấu Trường Thực Chiến với Hoạt Ảnh Toàn Thân, Nhạc nền Cổ Phong & Âm thanh sống động, Linh Trụ chắn đạn, Vòng Linh Khí hồi MP, Bảng Kỷ Lục & Thi Đấu Tàn Ảnh Liên Giới!'},
     {tab:'inv',selector:'#app .pn',title:'10. Kho Đồ, Phân Giải & Đấu Giá Vạn Bảo Lâu',desc:'Lọc, khóa 🔒, Bán hoặc Phân giải (Rã) đồ dư trong Kho Đồ. Mỗi 10 năm tuổi, tab Phường Thị sẽ mở Đấu Giá Hội Vạn Bảo Lâu để tranh đoạt bảo vật hiếm với các bậc đại năng!'},
     {selector:'[data-a="qsave"]',title:'11. Lưu Trữ An Toàn 1 Chạm',desc:'Game tự lưu liên tục, nhưng bạn nên bấm 💾 Lưu để chụp mốc an toàn vào trình duyệt, hoặc mở 📂 Kho Lưu Trữ để tải tệp .msns và tạo Liên Kết Chuyển Máy (#s=...) sang thiết bị khác.'}
   ],
   patchNotes:[
+    {
+      version:'5.82',date:'2026-12-19',title:'Sự Kiện Liên Kết Đa Thế Giới, Cân Bằng Sức Mạnh & Lên Cấp, Tinh Gọn Di Sản Kim Thủ Chỉ',
+      highlights:[
+        {icon:'🌌',title:'8 Mạch Liên Kết Đa Thế Giới (Cross-World Resonance)',desc:'Các Kết Cục ở thế giới trước nay cộng hưởng xuyên không sang thế giới mới với 8 nhân vật & bí mật độc quyền (Thanh Liên Kiếm Đế, Đồ Sơn Thanh, Thủ Giới Nhân...), mở khóa trong Đồ Giám Mạch Liên Giới.',tab:'kt'},
+        {icon:'⚖',title:'Cân Bằng Tốc Độ Lên Cấp & Ngưỡng Giảm Dần Đạo Quả (effGf)',desc:'Điều chỉnh đường cong sức mạnh, nhu cầu Tu Vi (real-time & classic), Ngộ Tính và áp Ngưỡng Giảm Dần effGf (mốc mềm 60%) cho Đạo Quả để tiến trình đột phá cân bằng bền vững.',tab:'char'},
+        {icon:'✨',title:'Tinh Gọn Di Sản Kim Thủ Chỉ (Bỏ Chọn Tu Vi)',desc:'Loại bỏ lựa chọn cộng trực tiếp Tu Vi khỏi Di Sản Kim Thủ Chỉ; chỉ giữ 3 Di Sản cốt lõi (Đạo Quả, Tẩy Cốt & Bảo Hiểm Đột Phá, Kỳ Vật & Linh Thú) để giữ nhịp tu luyện chuẩn mực.',tab:'kt'}
+      ]
+    },
     {
       version:'5.81',date:'2026-12-19',title:'Đại Tu Kim Thủ Chỉ (Nhịp 2) — Chư Thiên Mô Phỏng, Hồi Tố Thời Gian, Đồ Giám Kết Cục & Giao Diện Trực Quan',
       highlights:[
@@ -1220,7 +1228,7 @@ const GUIDE_DATA={
   ],
   codexTopics:[
     {icon:'🧭',title:'8 Nhánh Tu Luyện (Đạo Lộ)',body:'Gồm Linh Tu, Thể Tu, Hồn Tu, Quỷ Tu, Kiếm Tu, Bách Nghệ Tu, Yêu Tu và Nho Tu. Mỗi nhánh có hệ số chỉ số thực chiến, ưu nhược điểm và 14 danh xưng cảnh giới riêng biệt.'},
-    {icon:'✨',title:'Kim Thủ Chỉ — Bàn Tay Vàng & Đạo Quả',body:'Chư Thiên Mô Phỏng không làm Bản thể già đi: chọn 1 trong 4 Thế Giới & 4 Khai Cục, đột phá tối đa 14 cảnh giới, dùng Hồi Tố Thời Gian để sửa sai hoặc cứu tử kiếp. Mở khóa 12 Kết Cục trong Đồ Giám Kết Cục, lưu dấu ấn vào Biên Niên Sử, tích lũy Đạo Quả (+% toàn chỉ số, -% Uy Áp) và Tẩy Cốt (hạng S+ được chọn 2 di sản).'},
+    {icon:'✨',title:'Kim Thủ Chỉ — Bàn Tay Vàng & Đạo Quả',body:'Chư Thiên Mô Phỏng không làm Bản thể già đi và không cộng trực tiếp Tu Vi: chọn 1 trong 4 Thế Giới & 4 Khai Cục, đột phá tối đa 14 cảnh giới, dùng Hồi Tố Thời Gian để sửa sai hoặc cứu tử kiếp. Mở khóa 12 Kết Cục & 8 Mạch Liên Kết Đa Thế Giới trong Đồ Giám, lưu Biên Niên Sử và chọn 1 trong 3 Di Sản tinh gọn (Đạo Quả có Ngưỡng Giảm Dần effGf, Tẩy Cốt & Bảo Hiểm Đột Phá, Kỳ Vật & Linh Thú; hạng S+ được chọn 2 di sản).'},
     {icon:'⚔',title:'Vai Trò 6 Thuộc Tính Gốc & Ngưỡng Giảm Dần',body:'Thể chất (HP/Thủ) · Linh căn (Lực/Tốc/MP) · Ngộ tính (Lực/Xuyên giáp) · Thần hồn (Tốc/MP/ST Bạo kích) · Tâm cảnh (Thủ/Đột phá) · Khí vận (Bạo kích/Né tránh). Các chỉ số % dùng đường cong Ngưỡng Giảm Dần nên luôn có giá trị khi đầu tư cao.'},
     {icon:'⚡',title:'Đột Phá 3 Phẩm Chất, Khóa Yêu Vương & Đạo Dẫn',body:'Mỗi lần đột phá thất bại tích +4% Bảo Hiểm (tối đa +20%) và dính 1 tầng Ám Thương. Muốn lên đại cảnh giới mới bắt buộc đã hạ Yêu Vương cùng tầng; Địa Phẩm cần thêm Đạo dẫn Địa Phẩm, Thiên Phẩm cần thêm Kỳ vật Thiên Phẩm (rơi từ Yêu Vương/Cơ duyên hoặc ngưng luyện 3 Địa → 1 Thiên).'},
     {icon:'☯',title:'Uy Áp Cảnh Giới (≤50%) & Cảnh Giác Chiến Đấu',body:'Đánh quái vượt cảnh giới chịu Uy áp nặng; tổng kháng Uy áp từ Khắc hệ, Bản Mệnh, Đạo Quả và Thể Tu tối đa 50%. Thắng liên tiếp tại cùng 1 ải làm quái tăng Cảnh Giác (+10%/3 trận, tối đa +50%) và đặt lại khi nghỉ 1 năm tu luyện.'},
@@ -1426,7 +1434,7 @@ const PR=[20,50,120,300,800,2000,6000];
 /* ===== TIỆN ÍCH ===== */
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0],uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let s=null,ui={tab:'char',f:-1,sort:'r',cf:'all',rs:false,msg:'',adm:false,admAuth:false,admMsg:'',sv:false,svSlim:true,svSlots:[],svPreview:null,svLegacy:false,gdModal:null,gdTab:'tour',gdTour:null,crPath:'linh',spOpen:false,spTab:'adv',spCare:false,spLine:'',spChatIn:'',spBusy:false,shopTab:'main',brkMode:'2d',trib:null,simModal:null,simTlFlt:'all'};
+let s=null,ui={tab:'char',f:-1,sort:'r',cf:'all',rs:false,msg:'',adm:false,admAuth:false,admMsg:'',sv:false,svSlim:true,svSlots:[],svPreview:null,svLegacy:false,gdModal:null,gdTab:'tour',gdTour:null,crPath:'linh',spOpen:false,spTab:'adv',spCare:false,spLine:'',spChatIn:'',spBusy:false,shopTab:'main',brkMode:'2d',trib:null,simModal:null,simTlFlt:'all',codexTab:'endings'};
 const say=t=>{ui.msg=t;ui.mc=(ui.mc||0)+1};
 const KEY='msns_main_v1',store={load(){try{const j=localStorage.getItem(KEY);return j?JSON.parse(j):null}catch(e){return null}},save(x,keepTs){try{if(x&&!keepTs){x.updatedAt=Date.now();x.rev=(x.rev||0)+1}localStorage.setItem(KEY,JSON.stringify(x))}catch(e){toast('Bộ nhớ trình duyệt đã đầy, chưa lưu được. Hãy dùng ảnh nhỏ hơn hoặc xóa bớt ảnh tùy chỉnh.','wn')}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const addm=(o,m,f=1)=>{for(const k in m)o[k]=(o[k]||0)+m[k]*f};
@@ -1466,7 +1474,7 @@ function advanceTime(x,yrs=1){for(let y=0;y<yrs;y++){x.age++;const r=Math.random
 
 /* ===== SERVICES HỢP NHẤT ===== */
 const characterService={
-  create(n,g,root,path='linh',mode='classic'){const now=Date.now(),pt=PD[path]?path:'linh',md=mode==='realtime'?'realtime':'classic';return{v:1,saveId:uid(),rev:1,created:now,updatedAt:now,name:n||'Vô Danh',gender:g,age:16,body:0,root,path:pt,subPath:'',pathRes:0,mode:md,rt:typeof rtService!=='undefined'?rtService.init(now):{lastTick:now,dayKey:'',pillsToday:0,breathsToday:0,brkCdUntil:0,garden:[null,null,null,null],furnace:null},realm:0,layer:0,xp:0,total:0,lifeB:0,stones:100,ngoSand:0,qiDev:0,van:0,nq:0,ng:0,tm:false,pb:0,kt:1,ach:{},best:-1,tal:[],eq:{},tech:{q1:{m:0,eq:true}},sim:null,simCodex:{endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{}},simChron:[],simPref:{world:'pham',origin:'tan'},hist:[],claimed:{},log:[],toxin:0,wounds:0,pillXp:0,qiState:1,advStreak:{i:-1,n:0},crafts:{dan:{lv:0,xp:0},khi:{lv:0,xp:0},tran:{lv:0,xp:0}},bmWeapon:null,activeArray:null,arrayFuel:0,arrays:{},px:{ngo:0,tam:0,the:0,linh:0,than:0},gfBuff:0,gfSup:0,gfRuns:0,advWins:{},sect:null,ownSect:null,auc:null,aucNext:26,aucRob:null,pets:{},pet:null,partner:null,pAff:{},spirit:{name:'Tiểu Cơ',mood:'gentle',aura:'star',aff:0,showFloat:true,mini:false,chat:[]},shopRep:0,consign:null,stoneCut:null,reborn:0,ascended:0,profile:Object.assign({},UP),theme:Object.assign({},UT,thG),uiCfg:Object.assign({},UC),inv:[{u:uid(),id:'w1',q:1},{u:uid(),id:'a1',q:1},{u:uid(),id:'d1',q:3},{u:uid(),id:'d3',q:1}]}},
+  create(n,g,root,path='linh',mode='classic'){const now=Date.now(),pt=PD[path]?path:'linh',md=mode==='realtime'?'realtime':'classic';return{v:1,saveId:uid(),rev:1,created:now,updatedAt:now,name:n||'Vô Danh',gender:g,age:16,body:0,root,path:pt,subPath:'',pathRes:0,mode:md,rt:typeof rtService!=='undefined'?rtService.init(now):{lastTick:now,dayKey:'',pillsToday:0,breathsToday:0,brkCdUntil:0,garden:[null,null,null,null],furnace:null},realm:0,layer:0,xp:0,total:0,lifeB:0,stones:100,ngoSand:0,qiDev:0,van:0,nq:0,ng:0,tm:false,pb:0,kt:1,ach:{},best:-1,tal:[],eq:{},tech:{q1:{m:0,eq:true}},sim:null,simCodex:{endings:{},worlds:{},origins:{},crossLinks:{},totalRewinds:0,milestones:{}},simChron:[],simPref:{world:'pham',origin:'tan'},hist:[],claimed:{},log:[],toxin:0,wounds:0,pillXp:0,qiState:1,advStreak:{i:-1,n:0},crafts:{dan:{lv:0,xp:0},khi:{lv:0,xp:0},tran:{lv:0,xp:0}},bmWeapon:null,activeArray:null,arrayFuel:0,arrays:{},px:{ngo:0,tam:0,the:0,linh:0,than:0},gfBuff:0,gfSup:0,gfRuns:0,advWins:{},sect:null,ownSect:null,auc:null,aucNext:26,aucRob:null,pets:{},pet:null,partner:null,pAff:{},spirit:{name:'Tiểu Cơ',mood:'gentle',aura:'star',aff:0,showFloat:true,mini:false,chat:[]},shopRep:0,consign:null,stoneCut:null,reborn:0,ascended:0,profile:Object.assign({},UP),theme:Object.assign({},UT,thG),uiCfg:Object.assign({},UC),inv:[{u:uid(),id:'w1',q:1},{u:uid(),id:'a1',q:1},{u:uid(),id:'d1',q:3},{u:uid(),id:'d3',q:1}]}},
   title:x=>TITLES[x.best+1<0?0:x.best+1]||TITLES[0],
   identity:x=>IDN[x.realm]||IDN[IDN.length-1]
 };
@@ -2119,16 +2127,17 @@ const talentInventoryService={
 
 const characterStatsService={
   compute(x){
-    const b=BODIES[x.body],r=ROOTS[x.root],rank=x.realm*9+x.layer,k=8+rank*1.5,m={};
+    const b=BODIES[x.body],r=ROOTS[x.root],rank=x.realm*9+x.layer,k=7+rank*1.15,m={};
     talentInventoryService.active(x).forEach(t=>addm(m,TD[t.id].e,(1+.25*(t.lv-1))*(1+.08*x.body)));
     const eqItems=[];
     for(const t in x.eq){const it=x.inv.find(i=>i.u===x.eq[t]);if(it){eqItems.push(it);addm(m,ID[it.id].s,eqMul(x,it))}}
     const eqTechs=[];
     for(const id in x.tech)if(x.tech[id]&&x.tech[id].eq&&QD[id]){eqTechs.push(id);addm(m,QD[id].e,techniqueService.power(x,id))}
     if(x.tm)m.tam=(m.tam||0)-8;
-    const ab=2*Object.keys(x.ach||{}).length+10*(x.reborn||0),px=x.px||{},base={the:k+b.a+ab+(px.the||0),linh:k+Math.round(r.c*4)+ab+(px.linh||0),ngo:k+ab+(px.ngo||0),than:k+ab+(px.than||0),tam:k+ab+(px.tam||0),van:k+x.van+ab+(x.activeArray==='van'?Math.round(15*av(x)):0)},a={},bonus={};
+    const ab=1.5*Object.keys(x.ach||{}).length+8*(x.reborn||0),px=x.px||{},base={the:k+b.a+ab+(px.the||0),linh:k+Math.round(r.c*4)+ab+(px.linh||0),ngo:k+ab+(px.ngo||0),than:k+ab+(px.than||0),tam:k+ab+(px.tam||0),van:k+x.van+ab+(x.activeArray==='van'?Math.round(15*av(x)):0)},a={},bonus={};
     ATTR.forEach(n=>{a[n]=Math.round(base[n]+(m[n]||0));bonus[n]=a[n]-base[n]});
-    const flatMul=Math.pow(1.85,x.realm),realmMul=Math.pow(2.05,x.realm)*(1+x.layer*.1),gfMul=1+(x.gfBuff||0);
+    const sc=(v,cap)=>v<=cap?v:cap+(v-cap)/(1+(v-cap)/cap);
+    const flatMul=Math.pow(1.80,x.realm),realmMul=Math.pow(1.98,x.realm)*(1+x.layer*.085),effGf=sc(x.gfBuff||0,.60),gfMul=1+effGf;
     const p0=PD[x.path||'linh']||PD.linh,p1=x.subPath&&x.subPath!==p0.id?PD[x.subPath]:null;
     const sumW=(w0,w1,f)=>{const ks=p1&&w1?Array.from(new Set([...Object.keys(w0),...Object.keys(w1)])):Object.keys(w0);return ks.reduce((s,k)=>s+(a[k]||0)*(p1&&w1?(w0[k]||0)*(1-f)+(w1[k]||0)*f:(w0[k]||0)),0)};
     const hpW=p1?p0.w.hp*.75+p1.w.hp*.25:p0.w.hp,mpW=p1?p0.w.mp*.75+p1.w.mp*.25:p0.w.mp;
@@ -2148,16 +2157,15 @@ const characterStatsService={
     if((p0.id==='nho'||(p1&&p1.id==='nho'))&&(x.nq||0)>=(x.ng||0)){const nf=p0.id==='nho'?.1:.045;['luc','thu','toc','hp','mp'].forEach(mk=>pm[mk]=(pm[mk]||0)+nf)}
     (x.daoAn||[]).forEach(id=>{const d=DAO_AN_MAP[id];if(d&&d.mod)for(const mk in d.mod)pm[mk]=(pm[mk]||0)+d.mod[mk]});
     if((x.daoAn||[]).includes('da_o1')&&(x.nq||0)>=(x.ng||0))['luc','thu','toc','hp','mp'].forEach(mk=>pm[mk]=(pm[mk]||0)+.12);
-    const sc=(v,cap)=>v<=cap?v:cap+(v-cap)/(1+(v-cap)/cap);
-    const dm=1+sc(x.daoMul||0,.65),petMul=1+(pm.pet||0);
+    const dm=1+sc(x.daoMul||0,.55),petMul=1+(pm.pet||0);
     const wPen=Math.max(.7,1-.08*(x.wounds||0));
-    const lucB=sc((sb.luc||0)+(cb.luc||0)*petMul+(pm.luc||0),.85),thuB=sc((sb.thu||0)+(cb.thu||0)*petMul+(pm.thu||0),.85),tocB=sc((cb.toc||0)*petMul+(pm.toc||0),.85);
+    const lucB=sc((sb.luc||0)+(cb.luc||0)*petMul+(pm.luc||0),.75),thuB=sc((sb.thu||0)+(cb.thu||0)*petMul+(pm.thu||0),.75),tocB=sc((cb.toc||0)*petMul+(pm.toc||0),.75);
     const revTot=techniqueService.totalEqRev(x),revThuMul=Math.max(.55,1-.04*revTot);
     const cyc=techniqueService.cycleInfo(x),affT=techniqueService.affixTotals(x);
     luc=Math.round(luc*(1+lucB)*dm*wPen*(cyc.lucMul||1));
     thu=Math.round(thu*(1+thuB)*dm*wPen*revThuMul*(cyc.thuMul||1));
     toc=Math.round(toc*(1+tocB)*dm);
-    const maxHp=Math.round((a[p0.pri[0]]*hpW+a.than*3.5+100)*realmMul*gfMul*(1+sc(pm.hp||0,.85))*dm),maxMp=Math.round((a.linh*mpW+a.than*4.5+60)*realmMul*gfMul*(1+sc(pm.mp||0,.85))*dm);
+    const maxHp=Math.round((a[p0.pri[0]]*hpW+a.than*3.5+100)*realmMul*gfMul*(1+sc(pm.hp||0,.75))*dm),maxMp=Math.round((a.linh*mpW+a.than*4.5+60)*realmMul*gfMul*(1+sc(pm.mp||0,.75))*dm);
     const rawPen=a.ngo*.25+eqItems.reduce((acc,it)=>acc+(it.ql===2?15:it.ql===3?30:0),0)+(pm.pen||0)+(affT.pen_up||0)+(cyc.penAdd||0);
     const pen=.80*rawPen/(rawPen+60);
     const rawCrit=10+a.van*.25+(eqTechs.some(id=>(QD[id].sp||[]).includes('burst'))?15:0)+((sb.crit||0)+(cb.crit||0)*petMul)*100+(pm.crit||0)+(affT.crit_up||0)+(cyc.critAdd||0);
@@ -2166,7 +2174,7 @@ const characterStatsService={
     const dRaw=a.van*.6+a.linh*.4+(pm.dodge||0)*3;
     const dodge=.40*dRaw/(dRaw+180)+(pm.dodge||0)/100+(affT.dodge_cast||0)/100;
     const rawTc=(m.tc||0)+(sb.tc||0)+(cb.tc||0)*petMul+(pm.tc||0)-.025*revTot+(affT.xp_flow||0)/100;
-    return{attr:a,bonus,luc,thu,toc,maxHp,maxMp,pen,crit,critDmg:critDmg,dodge:clamp(dodge,0,.6),tc:sc(rawTc,.8),pb:(sb.pb||0)+(cb.pb||0)*petMul+(pm.pb||0),sup:(pm.sup||0),pri:p0.pri,realmMul};
+    return{attr:a,bonus,luc,thu,toc,maxHp,maxMp,pen,crit,critDmg:critDmg,dodge:clamp(dodge,0,.6),tc:sc(rawTc,.65),pb:(sb.pb||0)+(cb.pb||0)*petMul+(pm.pb||0),sup:(pm.sup||0),pri:p0.pri,realmMul,effGf};
   }
 };
 
@@ -2299,7 +2307,8 @@ const rtService={
     const st=characterStatsService.compute(x),qi=QI_STATES[x.qiState==null?1:x.qiState]||QI_STATES[1];
     const wF=Math.max(.6,1-.1*(x.wounds||0)),arrF=x.activeArray==='tu'?1+.3*av(x):x.activeArray==='hon'?1+.5*av(x):1;
     const toxF=Math.max(.4,1-.004*(x.toxin||0));
-    return Math.max(.2,1.15*Math.pow(1.62,x.realm)*(1+st.attr.ngo/40)*BODIES[x.body].c*ROOTS[x.root].c*(1+st.tc)*(1+qi.tc)*wF*arrF*toxF);
+    const ngoMul=1+st.attr.ngo/(38+st.attr.ngo*.25);
+    return Math.max(.2,1.05*Math.pow(1.58,x.realm)*ngoMul*BODIES[x.body].c*ROOTS[x.root].c*(1+st.tc)*(1+qi.tc)*wF*arrF*toxF);
   },
   tick(x,reportOffline=false){
     if(!x)return null;
@@ -2459,19 +2468,19 @@ const REALM_ASC_TITLES=[
   'PHÁ KHÔNG · PHI THĂNG','KIM TIÊN · BẤT HỦ','THÁI ẤT · CHÍ TÔN','ĐẠI LA · VĨNH HẰNG','HỖN NGUYÊN · CHỨNG ĐẠO'
 ];
 const cultivationService={
-  need:x=>{const base=100*Math.pow(2.35,x.realm)*(1+x.layer*.38);return Math.round(base*(x.mode==='realtime'?(RT_NEED_MUL[x.realm]||1):1))},
+  need:x=>{const base=100*Math.pow(2.56,x.realm)*(1+x.layer*.42);return Math.round(base*(x.mode==='realtime'?(RT_NEED_MUL[x.realm]||1):1))},
   life:x=>LIFE[x.realm]+x.lifeB,
   cost:(x,tier=0)=>{const pb=PATH_BRK[x.path||'linh']||PATH_BRK.linh,base=Math.max(50*(x.realm+1)**2,Math.round(55*Math.pow(1.75,x.realm)));return Math.round(base*pb.costMul*(tier===1?1.5:tier===2?2.2:1))},
-  npt:x=>15+x.realm*8,
-  chance(x){const st=characterStatsService.compute(x),pb=PATH_BRK[x.path||'linh']||PATH_BRK.linh,qi=QI_STATES[x.qiState==null?1:x.qiState]||QI_STATES[1];return clamp(.55+(st.attr[pb.attr]-this.npt(x))*.01+x.pb+(x.pity||0)+(st.pb||0)+qi.pb-.004*(x.toxin||0),.1,.95)},
+  npt:x=>14+x.realm*9,
+  chance(x){const st=characterStatsService.compute(x),pb=PATH_BRK[x.path||'linh']||PATH_BRK.linh,qi=QI_STATES[x.qiState==null?1:x.qiState]||QI_STATES[1];return clamp(.50+(st.attr[pb.attr]-this.npt(x))*.01+x.pb+(x.pity||0)+(st.pb||0)+qi.pb-.004*(x.toxin||0),.1,.95)},
   kiapChance(x,t,st){
-    const k=190*Math.pow(2.15,t),tb=typeof compService!=='undefined'?compService.tribBonus(x):0,pt=x.path||'linh';
+    const k=155*Math.pow(2.08,t),tb=typeof compService!=='undefined'?compService.tribBonus(x):0,pt=x.path||'linh';
     let pw=st.thu;
     if(pt==='the')pw=st.thu+st.maxHp*.22;
     else if(pt==='kiem')pw=st.luc;
-    else if(pt==='hon')pw=(st.attr.than*16+st.attr.ngo*10)*Math.pow(2.05,t-1);
-    else if(pt==='quy')pw=(st.attr.tam*15+st.dodge*450)*Math.pow(2.05,t-1);
-    else if(pt==='nho')pw=st.thu+Math.max(0,(x.nq||0)-(x.ng||0))*18*Math.pow(2.05,t-1);
+    else if(pt==='hon')pw=(st.attr.than*16+st.attr.ngo*10)*Math.pow(1.98,t-1);
+    else if(pt==='quy')pw=(st.attr.tam*15+st.dodge*450)*Math.pow(1.98,t-1);
+    else if(pt==='nho')pw=st.thu+Math.max(0,(x.nq||0)-(x.ng||0))*18*Math.pow(1.98,t-1);
     else if(pt==='yeu')pw=st.thu*(1+(x.pet&&x.pets&&x.pets[x.pet]?x.pets[x.pet]*.08:0));
     else if(pt==='nghe')pw=st.thu*(1+Math.max(x.crafts.dan.lv,x.crafts.khi.lv,x.crafts.tran.lv)*.06);
     const ptPen=pt==='hon'?-.05:pt==='quy'?-.06:0;
@@ -2482,7 +2491,8 @@ const cultivationService={
     if(x.age>=this.life(x))return say('Thọ nguyên cạn kiệt, cần đột phá hoặc dùng Thọ Nguyên Đan');
     const st=characterStatsService.compute(x),qi=QI_STATES[x.qiState==null?1:x.qiState]||QI_STATES[1];
     const wF=Math.max(.6,1-.1*(x.wounds||0));
-    const raw=.9*22*Math.pow(1.95,x.realm)*(1+st.attr.ngo/25)*BODIES[x.body].c*ROOTS[x.root].c*(1+st.tc)*(1+qi.tc)*wF;
+    const ngoMul=1+st.attr.ngo/(22+st.attr.ngo*.24);
+    const raw=29*Math.pow(2.08,x.realm)*ngoMul*BODIES[x.body].c*ROOTS[x.root].c*(1+st.tc)*(1+qi.tc)*wF;
     const g=Math.max(1,Math.round(raw*(1-.004*(x.toxin||0))*(x.activeArray==='tu'?1+.3*av(x):x.activeArray==='hon'?1+.5*av(x):1)));
     advanceTime(x,1);x.xp+=g;x.total+=g;x.advStreak={i:-1,n:0};
     if(x.toxin>0)x.toxin=Math.max(0,x.toxin-(x.activeArray==='duoc'?3:1));
@@ -2520,9 +2530,9 @@ const cultivationService={
           else if(pt==='linh'){const dCnt2=x.inv.filter(i=>ID[i.id]&&ID[i.id].t==='pill'&&(i.ex||ID[i.id].r>=tier)).reduce((a,i)=>a+i.q,0);r.push([dCnt2>=tier,`Đan dược ${tier===2?'Lam sắc/Cực phẩm':'Lục sắc/Cực phẩm'} ≥ ${tier} viên (hiện ${dCnt2})`])}
         }
         if(x.realm===8){
-          if(pt==='kiem')r.push([st.luc>=150000,`Sức mạnh ≥ 150.000 để Trảm Phi Thăng Kiếp (hiện ${st.luc.toLocaleString('vi-VN')})`]);
-          else if(pt==='hon')r.push([st.attr.than>=100,`Thần hồn ≥ 100 để Vấn Tâm Phi Thăng (hiện ${st.attr.than})`]);
-          else r.push([st.thu>=150000,`Phòng ngự ≥ 150.000 để gánh Phi Thăng Tiên Kiếp (hiện ${st.thu.toLocaleString('vi-VN')})`]);
+          if(pt==='kiem')r.push([st.luc>=95000,`Sức mạnh ≥ 95.000 để Trảm Phi Thăng Kiếp (hiện ${st.luc.toLocaleString('vi-VN')})`]);
+          else if(pt==='hon')r.push([st.attr.than>=85,`Thần hồn ≥ 85 để Vấn Tâm Phi Thăng (hiện ${st.attr.than})`]);
+          else r.push([st.thu>=95000,`Phòng ngự ≥ 95.000 để gánh Phi Thăng Tiên Kiếp (hiện ${st.thu.toLocaleString('vi-VN')})`]);
         }
       }
     }
@@ -5063,8 +5073,18 @@ const CAL=[
 ];
 const CE={n:'Chính Đạo Vây Quét',d:'Các đại tông môn chính đạo liên thủ bao vây, treo giải vì nghiệp ác chồng chất của ngươi.',st:'luc',cn:['t8','t26','t12'],o:[['Liều chết phá vòng vây'],['Hối cải, tự phế tu vi chuộc tội']],r:1,b:'ngươi lột xác trong biển máu, ma đạo đại thành'};
 const CL={n:'Lão Quái Đoạt Xá',d:'Túi Càn Khôn của ngươi chứa quá nhiều bảo vật, một lão quái ẩn nấp nhiều năm ra tay đoạt xá.',st:'than',cn:['t4','t29','t25'],o:[['Tranh đoạt thức hải tới cùng'],['Phá hủy bảo vật, nổ tan hồn hắn']],r:1,b:'ngươi nuốt luôn thần hồn lão quái, thần thức tăng vọt'};
-const TH=[0,120,350,800,1700,3400,7000,14000,28000,52000,95000,175000,320000,600000],SL={ok:'Khỏe mạnh',hurt:'Trọng thương',poison:'Trúng độc',demon:'Tâm ma'},
-FL={tando:'Nhặt được Tàn Đồ Cổ',thieunu:'Cứu Thiếu Nữ Áo Trắng',thuhuyet:'Kết Thù Huyết Ma Tông',dihoa:'Sở Hữu Dị Hỏa',madao:'Nhập Ma Đạo',truyenthua:'Nhận Truyền Thừa Cổ Mộ',khaitong:'Khai Tông Lập Phái',phithang:'Chạm Ngưỡng Phi Thăng',nguyetduyen:'Đạo Lữ Lãnh Nguyệt',kiemdao:'Y Bát Kiếm Đạo',thieuchu:'Thiếu Chủ Phế Sài',kiemmo:'Kiếm Mộ Truyền Thừa',tienma:'Tiên Ma Chiến Ý'};
+const TH=[0,180,500,1150,2400,4800,9500,18500,36000,68000,125000,230000,420000,780000],SL={ok:'Khỏe mạnh',hurt:'Trọng thương',poison:'Trúng độc',demon:'Tâm ma'},
+FL={tando:'Nhặt được Tàn Đồ Cổ',thieunu:'Cứu Thiếu Nữ Áo Trắng',thuhuyet:'Kết Thù Huyết Ma Tông',dihoa:'Sở Hữu Dị Hỏa',madao:'Nhập Ma Đạo',truyenthua:'Nhận Truyền Thừa Cổ Mộ',khaitong:'Khai Tông Lập Phái',phithang:'Chạm Ngưỡng Phi Thăng',nguyetduyen:'Đạo Lữ Lãnh Nguyệt',kiemdao:'Y Bát Kiếm Đạo',thieuchu:'Thiếu Chủ Phế Sài',kiemmo:'Kiếm Mộ Truyền Thừa',tienma:'Tiên Ma Chiến Ý',cw_thanhlien:'Thanh Liên Kiếm Ấn',cw_doson:'Yêu Thánh Mật Ước',cw_matu:'Ma Uyên Ấn Ký',cw_thugioi:'Thiên Đạo Chú Ấn',cw_docco:'Nghịch Thiên Kiếm Tâm',cw_phuonghoang:'Phượng Hoàng Niết Bàn',cw_nguyetlu:'Nguyệt Hoa Tỏa Mệnh',cw_haunhan:'Cổ Tông Tín Vật'};
+const CROSS_WORLD_LINKS=[
+  {id:'cw_kiem_from_pham',ic:'⚔',n:'Kiếm Ý Vượt Giới',reqEndings:['e_phithang','e_truyenthua'],fromLabel:'Phàm Nhân Giới (Phi Thăng / Cổ Mộ)',targetWorlds:['kiem'],charName:'Thanh Liên Kiếm Đế',charTitle:'Cổ Kiếm Linh Mộ Chủ',npc:'kiem',flag:'cw_thanhlien',flagName:'Thanh Liên Kiếm Ấn',effectDesc:'Lực chiến mô phỏng ×1.2 & nhận kiếm bảo vật',eventText:'Giữa Thượng Cổ Kiếm Vực, một đạo Thanh Liên Kiếm Ý từ kiếp trước tại Phàm Nhân Giới chợt xuyên qua giới bích, hóa thành Cổ Kiếm Linh Mộ Chủ đứng trước mặt ngươi.',choices:[['Tiếp kiếm chứng đạo tâm',120,2,0,.15],['Lĩnh ngộ tàn ý bên ngoài',75,1,0,.05]],secretChoice:['Thanh Liên Kiếm Ấn Cộng Hưởng — nhận truyền thừa Kiếm Đế',190]},
+  {id:'cw_yeu_from_kiem',ic:'🩸',n:'Kiếm Trảm Yêu Hoàng',reqEndings:['e_kiemton'],fromLabel:'Thượng Cổ Kiếm Vực (Vạn Cổ Kiếm Tôn)',targetWorlds:['yeu'],charName:'Đồ Sơn Thanh',charTitle:'Bạch Hồ Yêu Thánh Ẩn Thế',npc:'nguyet',flag:'cw_doson',flagName:'Yêu Thánh Mật Ước',effectDesc:'+1 Ngộ Đạo Sa & giảm 15% rủi ro ở Yêu Giới',eventText:'Kiếm khí Vạn Cổ Kiếm Tôn từ Thượng Cổ Kiếm Vực chấn động Yêu Giới, khiến Bạch Hồ Yêu Thánh Đồ Sơn Thanh phải hiện thân nghị hòa.',choices:[['Lập Yêu Thánh Mật Ước',110,2,0,.1],['Trao đổi kiếm ý lấy linh vật',80,1,0,.05]],secretChoice:['Lấy Kiếm Tâm trấn áp Yêu Uyên, thu phục mật ước',180]},
+  {id:'cw_tien_from_yeu',ic:'🌌',n:'Huyết Nguyệt Khai Tiên Môn',reqEndings:['e_madao'],fromLabel:'Vạn Yêu / Ma Đạo (Huyết Hải Ma Đế)',targetWorlds:['tien'],charName:'Thái Cổ Ma Tổ Tàn Hồn',charTitle:'Ma Uyên Chưởng Khống Giả',npc:'ama',flag:'cw_matu',flagName:'Ma Uyên Ấn Ký',effectDesc:'+260 Tu Vi cơ sở & mở khóa Tiên Ma Chiến Ý',eventText:'Khí tức Huyết Hải Ma Đế từ kiếp trước dẫn động Thái Cổ Ma Tổ Tàn Hồn giữa Tiên Ma Cổ Chiến Trường.',choices:[['Hấp thu Ma Uyên Ấn Ký',130,0,2,.2],['Giữ vững bản tâm, chỉ mượn ma khí',90,1,0,.1]],secretChoice:['Ma Tổ Quy Thuận — khai mở Ma Uyên Tiên Môn',220]},
+  {id:'cw_pham_from_tien',ic:'🌟',n:'Tiên Đế Phản Phàm',reqEndings:['e_honnguyen'],fromLabel:'Tiên Ma Chiến Trường (Hồng Mông Chí Tôn)',targetWorlds:['pham'],charName:'Thủ Giới Nhân',charTitle:'Hóa Thân Thiên Đạo',npc:'thien',flag:'cw_thugioi',flagName:'Thiên Đạo Chú Ấn',effectDesc:'+1 lượt Hồi Tố Thời Gian & bảo vật hiếm',eventText:'Một tia đạo vận Hồng Mông Chí Tôn giáng lâm Phàm Nhân Giới, Thủ Giới Nhân hiện thân trao lại Thiên Đạo Chú Ấn.',choices:[['Tiếp nhận Thiên Đạo Chú Ấn',135,3,0,.1],['Bái tạ, chỉ xin một tia linh quang',85,2,0,0]],secretChoice:['Hồng Mông Quy Nhất — nghịch chuyển thời không',210]},
+  {id:'cw_kiem_from_nghichtap',ic:'🔥',n:'Phá Kén Đấu Kiếm',reqEndings:['e_nghichtap'],fromLabel:'Khai Cục Phế Sài (Tam Thập Niên Hà Đông)',targetWorlds:['kiem'],charName:'Độc Cô Tàn',charTitle:'Ẩn Thế Kiếm Ma',npc:'kieu',flag:'cw_docco',flagName:'Nghịch Thiên Kiếm Tâm',effectDesc:'Hồi phục thể trạng & +25 điểm tổng kết',eventText:'Ý chí Tam Thập Niên Hà Đông từ kiếp trước dẫn lối ngươi gặp Ẩn Thế Kiếm Ma Độc Cô Tàn giữa Kiếm Vực.',choices:[['Thỉnh giáo Nghịch Thiên Kiếm Tâm',125,2,0,.15],['Quan sát kiếm ngân trên vách đá',80,1,0,.05]],secretChoice:['Phá Kén Thành Kiếm — rửa sạch thương tích',195]},
+  {id:'cw_yeu_from_dihoa',ic:'🌋',n:'Dị Hỏa Trấn Yêu Uyên',reqEndings:['e_dihoa'],fromLabel:'Đan Đạo (Phần Thiên Đan Đế)',targetWorlds:['yeu'],charName:'Hỏa Phượng Cổ Thánh',charTitle:'Thánh Thú Niết Bàn',npc:'dan',flag:'cw_phuonghoang',flagName:'Phượng Hoàng Niết Bàn',effectDesc:'+15 năm Thọ Nguyên mô phỏng & giải thương/độc',eventText:'Ngọn Dị Hỏa Phần Thiên từ kiếp trước cộng hưởng cùng Hỏa Phượng Cổ Thánh đang niết bàn giữa Yêu Uyên.',choices:[['Hòa hợp Phượng Hoàng Niết Bàn Hỏa',130,2,0,.15],['Thu lấy một tia tro tàn niết bàn',85,1,0,.05]],secretChoice:['Phượng Hoàng Niết Bàn — tái tạo sinh cơ',200]},
+  {id:'cw_tien_from_uyen',ic:'💞',n:'Hồng Nhan Vượt Luân Hồi',reqEndings:['e_uyen'],fromLabel:'Tiên Duyên (Thần Tiên Quyến Lữ)',targetWorlds:['tien'],charName:'Nguyệt Hoa Tiên Đế',charTitle:'Chuyển Thế Của Lãnh Nguyệt',npc:'nguyet',flag:'cw_nguyetlu',flagName:'Nguyệt Hoa Tỏa Mệnh',effectDesc:'Hảo cảm Lãnh Nguyệt ≥ 5 & +20% vượt Kiếp Nạn',eventText:'Dây tơ hồng từ kiếp trước nối liền Tiên Ma Chiến Trường — Nguyệt Hoa Tiên Đế quay đầu nhìn ngươi qua màn sương thời gian.',choices:[['Nắm tay nối lại tiền duyên',125,3,0,.1],['Chắp tay chúc phúc từ xa',80,2,0,0]],secretChoice:['Nguyệt Hoa Tỏa Mệnh — đồng sinh cộng tử vượt kiếp',200]},
+  {id:'cw_pham_from_tongchu',ic:'🏛',n:'Đạo Thống Lưu Truyền',reqEndings:['e_tongchu','e_caudao'],fromLabel:'Tông Sư / Trường Sinh Cẩu Đạo',targetWorlds:['pham','yeu'],charName:'Hậu Nhân Đạo Thống',charTitle:'Chưởng Môn Thủ Hộ Tín Vật',npc:'muoi',flag:'cw_haunhan',flagName:'Cổ Tông Tín Vật',effectDesc:'Nhận bảo vật hiếm, +2 Thiện & +10% vượt Kiếp Nạn',eventText:'Hậu nhân của tông môn kiếp trước mang theo Cổ Tông Tín Vật vượt giới tìm đến bái kiến tổ sư.',choices:[['Nhận Cổ Tông Tín Vật và truyền đạo',115,3,0,.05],['Âm thầm che chở rồi rời đi',75,2,0,0]],secretChoice:['Vạn Cổ Đạo Thống — truyền thừa bất diệt',185]}
+];
 const NP=[{id:'nguyet',n:'Lãnh Nguyệt Tiên Tử',d:'hồng nhan tri kỷ',g:['i','d6']},{id:'kiem',n:'Kiếm Si Lão Tổ',d:'sư tôn ẩn thế',g:['t','q3']},{id:'muoi',n:'Tiểu Sư Muội',d:'đồng môn hồn nhiên',g:['i','p1']},{id:'ama',n:'Ám Dạ Ma Quân',d:'ma đạo cự phách',g:['t','q5']},
 {id:'thuong',n:'Thương Nhân Thần Bí',d:'thương nhân lai lịch bất minh',g:['i','p2']},{id:'kieu',n:'Lăng Phong',d:'thiên kiêu đồng môn',g:['i','w2']},{id:'dan',n:'Mộc Hạc Đan Sư',d:'luyện đan sư',g:['i','d4']},{id:'thien',n:'Thiên Cơ Đạo Nhân',d:'thầy bói thiên cơ',g:['t','q7']}];
 const CH=[
@@ -5081,15 +5101,15 @@ const CH=[
 {id:'c_kiemmo',n:'Thượng Cổ Kiếm Mộ',q:m=>m.world==='kiem'||(m.bond.kiem||0)>=2,s:[['Kiếm Mộ thượng cổ mở cửa, vạn kiếm đồng loạt phát ra tiếng ngân.',['Bước vào Kiếm Trủng thử kiếm ý',70,1,0,.2,0,'kiem'],['Đứng ngoài lĩnh ngộ kiếm khí',50,1,0,.05,0,'kiem']],['Một thanh cổ kiếm gãy chắn đường, tỏa ra sát khí ngập trời.',['Dùng đạo tâm hàng phục cổ kiếm',100,1,0,.3,0,'kiem'],['Bỏ qua cổ kiếm, đi vòng lối hẹp',60,0,0,.1]],['Chủ nhân Kiếm Mộ hiện ra tàn hồn, truyền lại đạo thống kiếm tu.',['Tiếp nhận Kiếm Mộ Truyền Thừa',160,2,0,.15,'kiemmo','kiem',['t','q6']],['Chỉ xin một đạo kiếm khí hộ thân',95,1,0,.05,0,'kiem']]]},
 {id:'c_tienma',n:'Tiên Ma Chiến Trường',q:m=>m.world==='tien'||m.rl>=4,s:[['Giữa hư không cổ chiến trường, hai luồng khí Tiên và Ma đang va chạm.',['Cân bằng hấp thu cả hai luồng khí',90,1,0,.25],['Chọn một phía Tiên khí thanh lọc',65,2,0,.1]],['Di hài một vị Cổ Tiên xuất hiện trước mặt, tay vẫn nắm chặt bảo châu.',['Cung kính bái tế rồi nhận bảo vật',110,3,0,.15],['Cưỡng đoạt bảo châu ngay lập tức',130,0,3,.35]],['Thiên Ma tàn niệm trỗi dậy, muốn đoạt xá kẻ xâm nhập.',['Đánh tan tàn niệm, ngộ ra Tiên Ma Chiến Ý',190,2,0,.3,'tienma',0,['i','f2']],['Rút lui khỏi chiến trường cổ',90,1,0,.05]]]}
 ];
-const FS={tando:['Tàn Đồ Cổ trong tay ngươi chợt sáng, chỉ ra điểm yếu của cục diện',150],thieunu:['Thiếu nữ áo trắng năm xưa nay đã thành đại năng, đứng ra bảo hộ ngươi',140],thuhuyet:['Ngươi nhận ra kẻ thù cũ Huyết Ma Tông và phản kích bất ngờ',140],dihoa:['Dị Hỏa trong người cộng hưởng, thiêu rụi mọi trở ngại',150],madao:['Ma công trong người bộc phát, nghiền ép đối thủ',150],truyenthua:['Truyền thừa cổ mộ đáp lại, ban cho ngươi một đạo cảm ngộ',150],khaitong:['Môn đồ do ngươi lập nên kịp thời kéo đến trợ giúp',140],nguyetduyen:['Đạo lữ Lãnh Nguyệt xuất hiện đúng lúc, song kiếm hợp bích',150],kiemdao:['Kiếm ý y bát của lão tổ tự động hộ thể',150],thieuchu:['Ý chí Phế Sài Từ Hôn bùng cháy, ngươi quyết không chịu khuất phục',135],kiemmo:['Kiếm ý Thượng Cổ Kiếm Mộ cộng hưởng, chém tan chướng ngại',155],tienma:['Chiến ý từ Tiên Ma Cổ Chiến Trường thức tỉnh trong thức hải',165]};
+const FS={tando:['Tàn Đồ Cổ trong tay ngươi chợt sáng, chỉ ra điểm yếu của cục diện',150],thieunu:['Thiếu nữ áo trắng năm xưa nay đã thành đại năng, đứng ra bảo hộ ngươi',140],thuhuyet:['Ngươi nhận ra kẻ thù cũ Huyết Ma Tông và phản kích bất ngờ',140],dihoa:['Dị Hỏa trong người cộng hưởng, thiêu rụi mọi trở ngại',150],madao:['Ma công trong người bộc phát, nghiền ép đối thủ',150],truyenthua:['Truyền thừa cổ mộ đáp lại, ban cho ngươi một đạo cảm ngộ',150],khaitong:['Môn đồ do ngươi lập nên kịp thời kéo đến trợ giúp',140],nguyetduyen:['Đạo lữ Lãnh Nguyệt xuất hiện đúng lúc, song kiếm hợp bích',150],kiemdao:['Kiếm ý y bát của lão tổ tự động hộ thể',150],thieuchu:['Ý chí Phế Sài Từ Hôn bùng cháy, ngươi quyết không chịu khuất phục',135],kiemmo:['Kiếm ý Thượng Cổ Kiếm Mộ cộng hưởng, chém tan chướng ngại',155],tienma:['Chiến ý từ Tiên Ma Cổ Chiến Trường thức tỉnh trong thức hải',165],cw_thanhlien:['Thanh Liên Kiếm Ấn bùng phát kiếm quang vượt giới',175],cw_doson:['Yêu Thánh Mật Ước dẫn động linh khí Thanh Khâu hộ thể',165],cw_matu:['Ma Uyên Ấn Ký chấn nhiếp quần ma mở đường',180],cw_thugioi:['Thiên Đạo Chú Ấn soi rọi nhân quả phá giải hung cục',185],cw_docco:['Nghịch Thiên Kiếm Tâm hóa kén thành phong, chém tan trói buộc',175],cw_phuonghoang:['Phượng Hoàng Niết Bàn chi hỏa thiêu rụi tai ương',180],cw_nguyetlu:['Nguyệt Hoa Tỏa Mệnh nối duyên luân hồi trợ chiến',180],cw_haunhan:['Cổ Tông Tín Vật triệu hồi hộ pháp truyền thừa',170]};
 const HN={ngo:'Ngộ tính',tam:'Tâm cảnh',van:'Khí vận',body:'Thể chất cấp',root:'Linh căn cấp'};
 const hLabel=k=>HN[k.match(/[a-z]+/)[0]]+' ≥ '+k.match(/[0-9]+/)[0];
 function hOk(k){if(k[0]==='F')return!!(s.sim&&s.sim.flags&&s.sim.flags[k.slice(1)]);const a=characterStatsService.compute(s).attr,n=+k.match(/[0-9]+/)[0],t=k[0];return t==='n'?a.ngo>=n:t==='t'?a.tam>=n:t==='v'?a.van>=n:t==='b'?s.body>=n:s.root>=n}
 const bn=b=>b.k==='i'?ID[b.id].n:QD[b.id].n,TG=m=>'【Năm '+m.age+' tuổi】',hs=(m,f)=>m.pick.some(t=>TD[t].f===f);
 const worldOf=id=>SIM_WORLDS.find(w=>w.id===id)||SIM_WORLDS[0],originOf=id=>SIM_ORIGINS.find(o=>o.id===id)||SIM_ORIGINS[0];
-const sfm=m=>Math.min(1.8,Math.min(1,...m.pick.map(t=>TD[t].sf||1))*worldOf(m.world).riskMul*originOf(m.origin).riskMul);
+const sfm=m=>Math.min(1.8,Math.min(1,...m.pick.map(t=>TD[t].sf||1))*worldOf(m.world).riskMul*originOf(m.origin).riskMul*(m.world==='yeu'&&m.flags&&m.flags.cw_doson?.85:1));
 const mulS=m=>{const half=(m.age-m.a0)>=(m.life-m.a0)*.5;return(1+m.pick.reduce((a,t)=>a+TD[t].r+1,0)*.08)*(hs(m,'peach')?1.2:1)*(m.br?1.5:1)*m.pick.reduce((a,t)=>a*(TD[t].xm||1),1)*worldOf(m.world).xpMul*(m.origin==='feiwu'&&half?1.35:1)};
-function pw(m){const st=characterStatsService.compute(s),half=(m.age-m.a0)<(m.life-m.a0)*.5;return(st.luc+st.thu*.5+st.toc*.5)*(1+.05*m.pick.reduce((a,t)=>a+TD[t].r,0))*(1+.35*m.rl)*(hs(m,'sword')?1.2:1)*(m.world==='kiem'?1.2:1)*(m.origin==='feiwu'&&half?.9:1)}
+function pw(m){const st=characterStatsService.compute(s),half=(m.age-m.a0)<(m.life-m.a0)*.5;return(st.luc+st.thu*.5+st.toc*.5)*(1+.05*m.pick.reduce((a,t)=>a+TD[t].r,0))*(1+.35*m.rl)*(hs(m,'sword')?1.2:1)*(m.world==='kiem'?1.2:1)*(m.flags&&m.flags.cw_thanhlien?1.2:1)*(m.origin==='feiwu'&&half?.9:1)}
 function pushTl(m,kind,text,npc=''){m.tl=m.tl||[];m.tl.push({age:m.age,kind:kind||'normal',text:String(text||'').replace(/<[^>]+>/g,'').slice(0,220),npc:npc||''});if(m.tl.length>80)m.tl=m.tl.slice(-80)}
 function takeSnap(m){if(!m||m.phase!=='run')return;m.snaps=m.snaps||[];const cp=JSON.parse(JSON.stringify(m));delete cp.snaps;delete cp.res;m.snaps.push(cp);if(m.snaps.length>3)m.snaps=m.snaps.slice(-3)}
 function guessNpc(t){const s=String(t||'');if(/Lãnh Nguyệt/i.test(s))return'nguyet';if(/Kiếm Si/i.test(s))return'kiem';if(/Tiểu Sư Muội|Tiểu muội/i.test(s))return'muoi';if(/Ám Dạ|Ma Quân/i.test(s))return'ama';if(/Thương Nhân|Thương hội/i.test(s))return'thuong';if(/Lăng Phong/i.test(s))return'kieu';if(/Mộc Hạc|Đan Sư/i.test(s))return'dan';if(/Thiên Cơ Đạo Nhân/i.test(s))return'thien';return''}
@@ -5121,7 +5141,7 @@ function ap(m,o,pre,fb){const bad=fb!==undefined?fb:Math.random()<o[4]*sfm(m)*(m
 if(bad){m.fail++;if(Math.random()<(fb!==undefined?.2:.1)*sfm(m)*(m.st==='hurt'?2.2:1)){m.dead='bỏ mạng khi '+pre;t+=' — thân tử đạo tiêu'}else if(Math.random()<.5){m.st=m.evil>=8&&Math.random()<.5?'demon':'hurt';t+=' [Thể trạng: '+SL[m.st]+']'}}
 else{if(o[5]){if(o[5][0]==='-')delete m.flags[o[5].slice(1)];else{m.flags[o[5]]=1;t+=' [Dấu ấn: '+FL[o[5]]+']'}}if(o[6])bond(m,o[6],1);if(o[7]&&m.bag.length<8){m.bag.push({k:o[7][0],id:o[7][1]});t+=' [Nhận '+bn(m.bag[m.bag.length-1])+']'}}m.log.push(t);return{bad,t,npc:o[6]||''}}
 function initSim(x,nw){const m=x.sim;m.world=m.world&&SIM_WORLDS.some(w=>w.id===m.world)?m.world:'pham';m.origin=m.origin&&SIM_ORIGINS.some(o=>o.id===m.origin)?m.origin:'tan';m.rl=m.rl||0;m.peakRl=Math.max(m.peakRl||0,m.rl);m.flags=m.flags||{};m.bag=m.bag||[];m.bond=m.bond||{};m.gift=m.gift||{};m.done=m.done||{};m.st=m.st||'ok';m.ch=m.ch||null;m.lb=m.lb||0;m.snaps=Array.isArray(m.snaps)?m.snaps:[];m.tl=Array.isArray(m.tl)?m.tl:[];m.rewindsLeft=typeof m.rewindsLeft==='number'?m.rewindsLeft:rewardIntegrationService.rewindCap(x);m.rewindsUsed=m.rewindsUsed||0;m.canRewindDeath=!!m.canRewindDeath;m.aiSummary=m.aiSummary||'';m.aiMk=m.aiMk||0;m.aiTurn=m.aiTurn||0;m.aiN=m.aiN||0;m.aiFail=m.aiFail||0;m.aiLt=m.aiLt||0;m.aiLast=m.aiLast||null;if(nw){const w=worldOf(m.world),o=originOf(m.origin);m.life=Math.round((m.a0+45+8*x.realm)*w.lifeMul)+o.lifeBonus}else while(m.rl<REALMS.length-1&&m.xp>=TH[m.rl+1])m.rl++;m.sub='act';m.cur=null}
-function simView(m){const v=m.cur,a=['【Năm '+m.age+' tuổi】: '+v.t+(v.f?' ⚔':''),v.o[0],v.o[1]];if(v.k){const c=m.cal,cn=m.pick.find(t=>c.cn.includes(t)),st=characterStatsService.compute(s).attr[c.st];if(cn)a.hid='Thiên phú '+TD[cn].n+' khắc chế kiếp nạn';else if(st>=c.th)a.hid='Dựa vào thực lực ('+SN[c.st]+' '+st+')';else a.lock='<div class=\'mu\'>🔒 Cần '+SN[c.st]+' ≥ '+c.th+' hoặc thiên phú khắc chế</div>'}else if(v.h){if(hOk(v.h[0]))a.hid=v.h[1];else a.lock='<div class=\'mu\'>🔒 Lựa chọn ẩn: cần '+hLabel(v.h[0])+'</div>'}return a}
+function simView(m){const v=m.cur,a=['【Năm '+m.age+' tuổi】: '+v.t+(v.f?' ⚔':''),v.o[0],v.o[1]];if(v.k){const c=m.cal,cn=m.pick.find(t=>c.cn.includes(t)),st=characterStatsService.compute(s).attr[c.st];if(cn)a.hid='Thiên phú '+TD[cn].n+' khắc chế kiếp nạn';else if(st>=c.th)a.hid='Dựa vào thực lực ('+SN[c.st]+' '+st+')';else a.lock='<div class=\'mu\'>🔒 Cần '+SN[c.st]+' ≥ '+c.th+' hoặc thiên phú khắc chế</div>'}else if(v.cw){a.hid=v.h[1]}else if(v.h){if(hOk(v.h[0]))a.hid=v.h[1];else a.lock='<div class=\'mu\'>🔒 Lựa chọn ẩn: cần '+hLabel(v.h[0])+'</div>'}return a}
 
 /* ===== THIÊN CƠ AI (LLM BYOK · DYNAMIC BRANCHING ENGINE) ===== */
 /* Cấu hình + API Key lưu ở localStorage riêng 'msns_ai_cfg' — KHÔNG nằm trong object s nên không bao giờ lọt vào «Xuất save» (enc(s)). */
@@ -5188,7 +5208,7 @@ const thienCoAI={
       tuoi:m.age,thoNguyen:m.life,canhGioiMoPhong:REALMS[m.rl],tuVi:m.xp,canhGioiBanThe:REALMS[x.realm],
       thienPhuKhoiDau:m.pick.map(t=>TD[t].n+(TD[t].d?' — '+TD[t].d:'')),thien:m.good,ac:m.evil,theTrang:SL[m.st],
       thuocTinh:{ngoTinh:a.ngo,tamCanh:a.tam,khiVan:a.van,theChat:a.the,thanHon:a.than},lucChien:Math.round(pw(m)),
-      dauAnNhanQua:Object.keys(m.flags).map(f=>FL[f]||f),haoCamNPC:NP.filter(n=>m.bond[n.id]).map(n=>({id:n.id,ten:n.n,haoCam:m.bond[n.id]})),
+      dauAnNhanQua:Object.keys(m.flags).map(f=>FL[f]||f),machLienGioi:(m.cwActive||[]).map(id=>{const l=CROSS_WORLD_LINKS.find(c=>c.id===id);return l?l.n+(m.cwDone&&m.cwDone[id]?' (đã kích hoạt)':''):id}),haoCamNPC:NP.filter(n=>m.bond[n.id]).map(n=>({id:n.id,ten:n.n,haoCam:m.bond[n.id]})),
       tuiCanKhon:m.bag.map(bn),triNhoDaiHan:m.aiSummary||'(chưa có)',suKienGanDay:m.log.slice(-5).map(l=>aiS(String(l).replace(/<[^>]+>/g,''),220))}
   },
   npcList:()=>NP.map(n=>n.id+'='+n.n+' ('+n.d+')').join('; '),
@@ -5250,6 +5270,8 @@ const simFee=(x,wId)=>rewardIntegrationService.feeFor(x,wId);
 const rewardIntegrationService={
   worldUnlocked(x,id){const w=worldOf(id);return x.realm>=w.reqR||x.kt>=w.reqKt},
   originUnlocked(x,id){const o=originOf(id);return(x.gfRuns||0)>=o.reqRuns||x.kt>=o.reqKt},
+  crossLinkUnlocked(x,linkId){const L=CROSS_WORLD_LINKS.find(l=>l.id===linkId);return!!(L&&x&&x.simCodex&&x.simCodex.endings&&L.reqEndings.some(eid=>x.simCodex.endings[eid]))},
+  crossLinksForWorld(x,wid){const all=CROSS_WORLD_LINKS.filter(l=>l.targetWorlds.includes(wid));return{unlocked:all.filter(l=>this.crossLinkUnlocked(x,l.id)),locked:all.filter(l=>!this.crossLinkUnlocked(x,l.id))}},
   feeFor(x,wId){const w=worldOf(wId||(x&&x.simPref&&x.simPref.world)||'pham');return Math.max(20,Math.round(cultivationService.cost(x)*.35*w.feeMul))},
   rewindCap:x=>x.kt>=5?3:x.kt>=3?2:1,
   evalEnding(m,gi){return SIM_ENDINGS.find(e=>e.check(m,gi))||SIM_ENDINGS[SIM_ENDINGS.length-1]},
@@ -5270,10 +5292,12 @@ const rewardIntegrationService={
   go(x){
     const m=x.sim;if(m.pick.length!==3)return;m.a0=x.age;m.age=x.age;m.used=[];m.hid=0;m.br=0;m.dead=0;m.canRewindDeath=false;
     m.cal=Object.assign({},pick(CAL),{age:x.age+12+(Math.random()*14|0),done:0,th:22+9*x.realm});m.phase='run';initSim(x,1);
+    m.cwActive=this.crossLinksForWorld(x,m.world).unlocked.map(l=>l.id);m.cwDone={};m.cwSand=0;
     if(m.origin==='feiwu')m.flags.thieuchu=1;
     else if(m.origin==='taphich'){m.bond.kiem=Math.max(m.bond.kiem||0,1);m.bond.muoi=Math.max(m.bond.muoi||0,1)}
     else if(m.origin==='laoquai')m.flags.tando=1;
     pushTl(m,'normal','Khởi đầu tại '+worldOf(m.world).n+' · Khai cục '+originOf(m.origin).n);
+    if(m.cwActive.length)pushTl(m,'cross','🌌 Cảm ứng được '+m.cwActive.length+' Mạch Liên Kết Đa Thế Giới!');
   },
   next(x,aa){
     const m=x.sim;
@@ -5282,6 +5306,13 @@ const rewardIntegrationService={
     if(!m.cal.done&&m.age>=m.cal.age){const v=m.evil>=8?CE:m.bag.length>=4?CL:m.cal,c=m.cal=Object.assign({},v,{age:m.cal.age,done:0,th:m.cal.th});m.cur={k:1,t:'⚠ 【Kiếp Nạn Định Mệnh】 '+c.n+'. '+c.d,o:c.o,f:0,pre:'Một cỗ bất an dâng lên trong lòng, vận mệnh sắp rẽ lối...'};m.sub='cal';return}
     if(aa){
       const ai=thienCoAI.on(m);
+      if(m.cwActive&&m.cwActive.length){
+        const lid=m.cwActive.find(id=>!(m.cwDone&&m.cwDone[id]));
+        if(lid&&m.age-m.a0>=4&&(Math.random()<.45||m.age-m.a0>=(m.life-m.a0)*.45)){
+          const L=CROSS_WORLD_LINKS.find(l=>l.id===lid);
+          if(L){m.cur={cw:lid,t:'🌌 【Liên Kết Đa Thế Giới】 '+L.n,d:L.eventText,o:L.choices,h:['CW',L.secretChoice[0],L.secretChoice[1]],npc:L.npc,charName:L.charName,charTitle:L.charTitle,pre:'Sợi nhân quả từ kiếp trước ở một thế giới khác chợt cộng hưởng!'};m.sub='ev';return}
+        }
+      }
       if(!m.ch&&!ai){const c=CH.find(c=>!m.done[c.id]&&c.q(m)&&Math.random()<.55);if(c)m.ch={id:c.id,s:0}}
       if(m.ch){const c=CH.find(c=>c.id===m.ch.id),p=c.s[m.ch.s],npc=(p[1]&&p[1][6])||(p[2]&&p[2][6])||({c_nguyet:'nguyet',c_kiem:'kiem',c_kiemmo:'kiem',c_kieu:'kieu',c_muoi:'muoi',madao:'ama',lodan:'dan'}[c.id]||'');m.cur={t:'【Chuỗi '+c.n+' · hồi '+(m.ch.s+1)+'/3】 '+p[0],o:[p[1],p[2]],f:0,ch:1,npc,pre:'Nhân quả từ những lựa chọn cũ cuối cùng cũng tìm đến.'};m.sub='ev';return}
       if(ai&&Math.random()<thienCoAI.cfg.fq){this.aiGen(x);return}
@@ -5378,9 +5409,32 @@ const rewardIntegrationService={
       takeSnap(m);
       const c=m.cal,cn=m.pick.find(t=>c.cn.includes(t)),ok3=cn||characterStatsService.compute(x).attr[c.st]>=c.th;if(i===2&&!ok3)return;const rs=NP.find(n=>(m.bond[n.id]||0)>=5);let pass=i===2||hs(m,'pass1'),why='';
       if(!pass&&rs&&!m.rescued){pass=true;m.rescued=1;why=' (có '+rs.n+' xuất hiện cứu mạng!)'}
-      if(!pass)pass=Math.random()<clamp((i===c.r?.85:.15)+(hs(m,'fate')?.2:0)-(hs(m,'peach')?.15:0)+(m.origin==='laoquai'?.15:0)+.03*m.rl-(m.st==='hurt'?.25:m.st==='demon'?.15:0),.05,.95);
+      if(!pass)pass=Math.random()<clamp((i===c.r?.85:.15)+(hs(m,'fate')?.2:0)-(hs(m,'peach')?.15:0)+(m.origin==='laoquai'?.15:0)+(m.flags&&m.flags.cw_nguyetlu?.20:0)+(m.flags&&m.flags.cw_haunhan?.10:0)+.03*m.rl-(m.st==='hurt'?.25:m.st==='demon'?.15:0),.05,.95);
       c.done=1;if(pass){m.br=1;gain(m,150);m.good+=2;const msg=c.n+' → vượt qua'+why+'! Rẽ sang Nhánh Vận Mệnh Mới: '+c.b+' (+150 tu vi)';m.log.push(TG(m)+': '+msg);pushTl(m,'calamity',msg)}
       else{m.dead=c.n;m.log.push(TG(m)+': '+c.n+' → thất bại, thân tử đạo tiêu');pushTl(m,'danger','Kiếp nạn '+c.n+' thất bại — thân tử đạo tiêu')}
+    }
+    else if(e.cw){
+      m.cwDone=m.cwDone||{};m.cwDone[e.cw]=1;
+      const L=CROSS_WORLD_LINKS.find(l=>l.id===e.cw),hid=i===2,o=hid?[e.h[1],e.h[2],3,0,0]:e.o[i];
+      if(hid)m.hid++;
+      ap(m,o,e.t);
+      if(L){
+        m.flags[L.flag]=1;
+        if(L.flag==='cw_thanhlien'){const sw=ITEMS.filter(it=>it.t==='weapon'&&it.r<=Math.min(6,Math.max(2,m.rl+1)));if(m.bag.length<8&&sw.length){const it=sw[sw.length-1];m.bag.push({k:'i',id:it.id});m.log.push(TG(m)+': [Liên Kết] Nhận '+it.n)}}
+        else if(L.flag==='cw_doson'){m.cwSand=(m.cwSand||0)+1}
+        else if(L.flag==='cw_matu'){gain(m,260);m.flags.tienma=1}
+        else if(L.flag==='cw_thugioi'){m.rewindsLeft=(m.rewindsLeft||0)+1;loot(m,Math.max(3,m.rl+2),.45)}
+        else if(L.flag==='cw_docco'){m.st='ok'}
+        else if(L.flag==='cw_phuonghoang'){m.life+=15;if(m.st==='hurt'||m.st==='poison')m.st='ok'}
+        else if(L.flag==='cw_nguyetlu'){m.bond.nguyet=Math.max(m.bond.nguyet||0,5)}
+        else if(L.flag==='cw_haunhan'){m.good+=2;loot(m,Math.max(3,m.rl+2),.4)}
+        x.simCodex=x.simCodex||{endings:{},worlds:{},origins:{},crossLinks:{},totalRewinds:0,milestones:{}};
+        x.simCodex.crossLinks=x.simCodex.crossLinks||{};
+        const isFirst=!x.simCodex.crossLinks[e.cw];
+        x.simCodex.crossLinks[e.cw]=(x.simCodex.crossLinks[e.cw]||0)+1;
+        if(isFirst){x.ngoSand=(x.ngoSand||0)+1;x.van=(x.van||0)+1}
+        pushTl(m,'cross','🌌 ['+L.n+'] '+L.flagName+(isFirst?' (+1 Ngộ Đạo Sa, +1 Khí Vận)':''),L.npc||'');
+      }
     }
     else if(e.ch){const c=CH.find(c=>c.id===m.ch.id),r=ap(m,e.o[i],'Chuỗi '+c.n);pushTl(m,m.dead||r.bad?'danger':(r.npc||e.npc)?'npc':'normal',r.t,r.npc||e.npc||'');m.ch.s++;if(m.ch.s>=3){m.done[c.id]=1;m.ch=null}}
     else{const hid=i===2;if(hid&&!(e.h&&hOk(e.h[0])))return;const o=hid?[e.h[1],e.h[2],3,0,0]:e.o[i];let fb;if(e.f&&i===0&&!hid){const my=pw(m),foe=e.f*(20+(m.age-m.a0)*1.2+m.rl*25)*Math.pow(1.5,x.realm);fb=Math.random()>=clamp(my/(my+foe),.1,.9);m.log.push(TG(m)+': Giao chiến [lực chiến '+Math.round(my)+' vs '+Math.round(foe)+']')}if(hid)m.hid++;const r=ap(m,o,e.t,fb);pushTl(m,m.dead||r.bad?'danger':(r.npc||e.npc)?'npc':'normal',r.t,r.npc||e.npc||'')}
@@ -5396,7 +5450,7 @@ const rewardIntegrationService={
     const left=m.rewindsLeft-1,used=(m.rewindsUsed||0)+1;
     Object.keys(m).forEach(k=>{if(k!=='snaps')delete m[k]});
     Object.assign(m,snap,{snaps:snaps.slice(0,idx),rewindsLeft:left,rewindsUsed:used,phase:'run',dead:0,res:null,canRewindDeath:false,lg:[]});
-    x.simCodex=x.simCodex||{endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{}};
+    x.simCodex=x.simCodex||{endings:{},worlds:{},origins:{},crossLinks:{},totalRewinds:0,milestones:{}};
     x.simCodex.totalRewinds=(x.simCodex.totalRewinds||0)+1;
     m.log.push(TG(m)+': ⏳ [Hồi Tố Thời Gian] Nghịch chuyển dòng thời gian trở về năm '+m.age+' tuổi (còn '+left+' lượt)');
     pushTl(m,'rewind','⏳ Hồi Tố Thời Gian về năm '+m.age+' tuổi!');
@@ -5405,31 +5459,29 @@ const rewardIntegrationService={
   finish(x){
     const m=x.sim,q=QUESTS.filter(c=>c[1](m)).map(c=>c[0]);
     const xpScore=m.xp<=1000?m.xp/25:m.xp<=10000?40+(m.xp-1000)/150:m.xp<=100000?100+(m.xp-10000)/2250:140+Math.min(80,(m.xp-100000)/6000);
-    const score=(xpScore+m.good*2-m.evil*2+q.length*12+(m.hid||0)*8+(m.br?15:0)+(m.peakRl||m.rl)*4)*worldOf(m.world).scoreMul;
+    const score=(xpScore+m.good*2-m.evil*2+q.length*12+(m.hid||0)*8+(m.br?15:0)+(m.peakRl||m.rl)*4+(m.flags&&m.flags.cw_docco?25:0))*worldOf(m.world).scoreMul;
     const gi=GT.reduce((a,t,i)=>score>=t?i:a,0);
     const kept=m.pick.filter(t=>gi>=KEEP[TD[t].r]);
     const mr=clamp(Math.floor(gi*.7),0,6),pool=ITEMS.filter(i=>i.r<=mr),items=[];
     for(let i=0;i<1+Math.floor(gi/2);i++)items.push(pick(pool).id);
     const unk=TECH.filter(t=>!x.tech[t.id]&&t.r<=gi/1.4),tech=gi>=3&&unk.length&&Math.random()<.5?pick(unk).id:null;
     const rMul=Math.pow(1.75,x.realm);
-    const minXp=Math.round(cultivationService.need(x)*clamp(.3+.06*gi,.3,.75));
-    const classicXp=Math.max(minXp,Math.round(m.xp*(1+gi*.5)*(1+.1*(x.kt-1))*rMul));
-    const rtXp=Math.round(rtService.xpPerSec(x)*(1200+gi*750)*(1+.1*(x.kt-1)));
-    const gfBuffGain=Math.round((.04+gi*.015)*1000)/1000,gfSupGain=gi>=3?.05:0,washChance=gi>=7?1:gi>=5?.55:0;
+    const gfBuffGain=Math.round((0.02+gi*0.0075)*1000)/1000,pbGain=Math.round((0.04+gi*0.01)*100)/100,gfSupGain=gi>=3?.05:0,washChance=gi>=7?1:gi>=5?.55:0;
     const ending=this.evalEnding(m,gi);
     const newEnding=!(x.simCodex&&x.simCodex.endings&&x.simCodex.endings[ending.id]);
-    const worldSand=worldOf(m.world).sandBonus+(gi>=6?1:0);
+    const worldSand=worldOf(m.world).sandBonus+(gi>=6?1:0)+(m.cwSand||0);
     m.canRewindDeath=!!(m.dead&&(m.rewindsLeft||0)>0&&m.snaps&&m.snaps.length);
-    m.res={score:Math.round(score),gi,q,kept,xp:x.mode==='realtime'?Math.min(classicXp,rtXp):classicXp,stones:Math.round(25*(gi+1)*(1+x.kt)*rMul),items,tech,gfBuffGain,gfSupGain,washChance,ending:ending.id,newEnding,worldSand};
+    m.res={score:Math.round(score),gi,q,kept,xp:0,stones:Math.round(25*(gi+1)*(1+x.kt)*rMul),items,tech,gfBuffGain,pbGain,gfSupGain,washChance,ending:ending.id,newEnding,worldSand};
     m.phase='legacy';m.lg=[];
   },
   claim(x){
     const m=x.sim;if(!m||m.phase!=='legacy'||x.claimed[m.id])return say('Phần thưởng đã được nhận');
     if(!m.lg.length)return say('Hãy chọn ít nhất một di sản');
     const r=m.res,t=[];x.claimed[m.id]=1;
-    if(m.lg.includes('xp')){x.xp+=r.xp;x.total+=r.xp;x.stones+=r.stones;t.push('+'+r.xp.toLocaleString('vi-VN')+' tu vi, +'+r.stones.toLocaleString('vi-VN')+' linh thạch')}
-    if(m.lg.includes('en')){const b=10*(r.gi+1),g=1+Math.floor(r.gi/3);for(const id in x.tech)x.tech[id].m+=b;x.px=x.px||{ngo:0,tam:0,the:0,linh:0,than:0};x.px.ngo=(x.px.ngo||0)+g;x.px.tam=(x.px.tam||0)+g;t.push('thành thạo +'+b+', ngộ tính/tâm cảnh gốc +'+g);const nd=cultivationService.need(x);if(x.layer===8&&x.xp<nd){if(x.mode==='realtime'){const add=Math.min(nd-x.xp,Math.round(rtService.xpPerSec(x)*10800));x.xp+=add;x.total+=add;t.push('xung kích bình cảnh +'+add.toLocaleString('vi-VN')+' tu vi')}else{x.xp=nd;t.push('phá bình cảnh, tu vi đầy tầng 9')}}if(x.tm){x.tm=false;t.push('xóa tâm ma')}}
+    if(m.lg.includes('en')){const b=10*(r.gi+1),g=1+Math.floor(r.gi/3),pbAdd=r.pbGain||0.06;for(const id in x.tech)x.tech[id].m+=b;x.px=x.px||{ngo:0,tam:0,the:0,linh:0,than:0};x.px.ngo=(x.px.ngo||0)+g;x.px.tam=(x.px.tam||0)+g;x.pb=Math.min(0.25,Math.round(((x.pb||0)+pbAdd)*100)/100);t.push('thành thạo +'+b+', ngộ tính/tâm cảnh gốc +'+g+', bảo hiểm đột phá +'+Math.round(pbAdd*100)+'%');if(x.tm){x.tm=false;t.push('xóa tâm ma')}}
     if(m.lg.includes('ky')){
+      x.stones+=(r.stones||0);
+      if(r.stones)t.push('+'+r.stones.toLocaleString('vi-VN')+' linh thạch');
       r.kept.forEach(id=>t.push(TD[id].n+' ('+talentInventoryService.grant(x,id,'Mô phỏng hạng '+GR[r.gi])+')'));
       r.items.forEach(i=>inventoryService.add(x,i));
       if(r.tech)techniqueService.learn(x,r.tech);
@@ -5437,8 +5489,8 @@ const rewardIntegrationService={
       if(r.gi>=5&&m.bag&&m.bag.length){const b=m.bag[m.lb||0]||m.bag[0];if(b.k==='i')inventoryService.add(x,b.id);else techniqueService.learn(x,b.id);t.push('túi càn khôn: '+bn(b))}
     }
     if(m.lg.includes('gf')){
-      x.gfBuff=Math.min(3.5,(x.gfBuff||0)+(r.gfBuffGain||.04));
-      t.push('Đạo Quả +'+Math.round((r.gfBuffGain||.04)*100)+'% toàn chỉ số');
+      x.gfBuff=Math.max(x.gfBuff||0,Math.min(2.0,(x.gfBuff||0)+(r.gfBuffGain||.02)));
+      t.push('Đạo Quả +'+Math.round((r.gfBuffGain||.02)*100)+'% toàn chỉ số');
       if(r.gfSupGain>0){const oldS=x.gfSup||0;x.gfSup=Math.min(.5,oldS+r.gfSupGain);if(x.gfSup>oldS)t.push('Kháng Uy Áp +'+Math.round((x.gfSup-oldS)*100)+'%')}
       x.px=x.px||{ngo:0,tam:0,the:0,linh:0,than:0};['the','linh','ngo','than','tam'].forEach(k=>x.px[k]=(x.px[k]||0)+1);
       if(r.washChance>0&&Math.random()<r.washChance){
@@ -5447,19 +5499,19 @@ const rewardIntegrationService={
       }
     }
     if(r.worldSand>0){x.ngoSand=(x.ngoSand||0)+r.worldSand;t.push('+'+r.worldSand+' Ngộ Đạo Sa')}
-    x.simCodex=x.simCodex||{endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{}};
+    x.simCodex=x.simCodex||{endings:{},worlds:{},origins:{},crossLinks:{},totalRewinds:0,milestones:{}};
     const cx=x.simCodex,eId=r.ending||'e_tannien',isNewEnd=!cx.endings[eId];
     cx.endings[eId]=(cx.endings[eId]||0)+1;
     cx.worlds[m.world||'pham']=(cx.worlds[m.world||'pham']||0)+1;
     cx.origins[m.origin||'tan']=(cx.origins[m.origin||'tan']||0)+1;
     if(isNewEnd){
-      x.gfBuff=Math.min(3.5,(x.gfBuff||0)+.01);x.van=(x.van||0)+1;
+      x.gfBuff=Math.max(x.gfBuff||0,Math.min(2.0,(x.gfBuff||0)+.01));x.van=(x.van||0)+1;
       const eObj=SIM_ENDINGS.find(e=>e.id===eId);
       t.push('Mở khóa Kết Cục «'+(eObj?eObj.n:eId)+'» (+1% Đạo Quả, +1 Khí Vận)');
       const cnt=Object.keys(cx.endings).length;
-      if(cnt>=4&&!cx.milestones[4]){cx.milestones[4]=1;x.ngoSand=(x.ngoSand||0)+2;x.gfBuff=Math.min(3.5,(x.gfBuff||0)+.03);t.push('Mốc Đồ Giám 4/12 (+2 Ngộ Đạo Sa, +3% Đạo Quả)')}
-      if(cnt>=8&&!cx.milestones[8]){cx.milestones[8]=1;x.ngoSand=(x.ngoSand||0)+4;x.gfBuff=Math.min(3.5,(x.gfBuff||0)+.05);x.van=(x.van||0)+10;t.push('Mốc Đồ Giám 8/12 (+4 Ngộ Đạo Sa, +5% Đạo Quả, +10 Khí Vận)')}
-      if(cnt>=12&&!cx.milestones[12]){cx.milestones[12]=1;x.ngoSand=(x.ngoSand||0)+8;x.gfBuff=Math.min(3.5,(x.gfBuff||0)+.1);x.van=(x.van||0)+25;t.push('Mốc Đồ Giám 12/12 (+8 Ngộ Đạo Sa, +10% Đạo Quả, +25 Khí Vận)')}
+      if(cnt>=4&&!cx.milestones[4]){cx.milestones[4]=1;x.ngoSand=(x.ngoSand||0)+2;x.gfBuff=Math.max(x.gfBuff||0,Math.min(2.0,(x.gfBuff||0)+.03));t.push('Mốc Đồ Giám 4/12 (+2 Ngộ Đạo Sa, +3% Đạo Quả)')}
+      if(cnt>=8&&!cx.milestones[8]){cx.milestones[8]=1;x.ngoSand=(x.ngoSand||0)+4;x.gfBuff=Math.max(x.gfBuff||0,Math.min(2.0,(x.gfBuff||0)+.05));x.van=(x.van||0)+10;t.push('Mốc Đồ Giám 8/12 (+4 Ngộ Đạo Sa, +5% Đạo Quả, +10 Khí Vận)')}
+      if(cnt>=12&&!cx.milestones[12]){cx.milestones[12]=1;x.ngoSand=(x.ngoSand||0)+8;x.gfBuff=Math.max(x.gfBuff||0,Math.min(2.0,(x.gfBuff||0)+.1));x.van=(x.van||0)+25;t.push('Mốc Đồ Giám 12/12 (+8 Ngộ Đạo Sa, +10% Đạo Quả, +25 Khí Vận)')}
     }
     x.simChron=Array.isArray(x.simChron)?x.simChron:[];
     const tl=Array.isArray(m.tl)?m.tl:[],keys=tl.filter(n=>n.kind!=='normal'),rest=tl.filter(n=>n.kind==='normal');
@@ -5469,7 +5521,7 @@ const rewardIntegrationService={
     x.gfRuns=(x.gfRuns||0)+1;
     x.van+=r.gi;x.nq+=m.good;x.ng+=m.evil;
     if(r.gi>x.best)x.best=r.gi;if(r.gi===8)x.ach.sss=true;
-    x.hist.unshift({id:m.id,t:Date.now(),g:GR[r.gi],score:r.score,xp:m.lg.includes('xp')?r.xp:0,tal:m.lg.includes('ky')?r.kept.map(id=>TD[id].n):[],ai:m.aiN||0,world:m.world||'pham',origin:m.origin||'tan',ending:eId,peakRl:m.peakRl||m.rl,rewinds:m.rewindsUsed||0});
+    x.hist.unshift({id:m.id,t:Date.now(),g:GR[r.gi],score:r.score,xp:0,stones:m.lg.includes('ky')?(r.stones||0):0,tal:m.lg.includes('ky')?r.kept.map(id=>TD[id].n):[],ai:m.aiN||0,world:m.world||'pham',origin:m.origin||'tan',ending:eId,peakRl:m.peakRl||m.rl,rewinds:m.rewindsUsed||0});
     x.hist=x.hist.slice(0,30);m.phase='claimed';
     say('Hạng '+GR[r.gi]+': '+t.join('; ')+'. Không có gì được tự động trang bị.');
   },
@@ -5664,7 +5716,7 @@ const spiritService={
       craft:{t:'Bách Nghệ: Đan · Khí · Trận & Dược Viên',p:['Luyện Đan chế đan thực chiến/phá cảnh; Luyện Khí rèn Thần Binh, Nâng Phẩm & Tinh Luyện (+1→+10).','Có thể chọn 1 Vũ Khí/Pháp Bảo làm Bản Mệnh Pháp Bảo để Ôn Dưỡng cộng hưởng theo cảnh giới.','Bố trí Trận Pháp và nạp Trận Nhãn để tăng tốc Bế Quan, Thủ Hộ hoặc Lực Chiến Lịch Luyện.']},
       sect:{t:'Tông Môn & Khai Tông Lập Phái',p:['Dạo bước trên Bản Đồ Sơn Môn 2.5D, nhận Ủy Thác động và thi Khảo Hạch thăng bậc Tông Môn.','Từ Nguyên Anh có thể Khai Tông Lập Phái: nâng Linh Mạch, đặt Tông Quy, tuyển Đệ Tử 8 Thiên Phú.','Bổ nhiệm Đại Đệ Tử & 3 Chấp Sự, phái đi Ủy Thác, Truyền Công, Chỉ Điểm và thủ thành trên Diễn Võ Đài 2D!']},
       comp:{t:'Đồng Hành: Linh Thú & Đạo Lữ',p:['Thu phục đủ 5 Linh Thú Ngũ Hành; Linh Thú dự bị có thể phái đi Tầm Bảo kiếm tài nguyên.','Kết duyên với các Đạo Lữ, tặng quà/trò chuyện tăng Hảo Cảm và Song Tu.','Chính Đạo Lữ sẽ cùng xuất chiến và tung Tuyệt Kỹ Hợp Kích [T] trong Đấu Trường 2D!']},
-      kt:{t:'Kim Thủ Chỉ & Chư Thiên Mô Phỏng',p:['Chư Thiên Mô Phỏng gồm 4 Thế Giới & 4 Khai Cục, đột phá tối đa 14 cảnh giới mà KHÔNG tốn Thọ Nguyên Bản Thể.','Dùng ⏳ Hồi Tố Thời Gian (1–3 lượt tùy cấp KT) để quay lại mốc trước hoặc cứu kiếp khi vừa tử vong.','Mở khóa 12 Kết Cục trong Đồ Giám Kết Cục để nhận Đạo Quả & thưởng mốc (4/8/12), đồng thời lưu lại vào Biên Niên Sử.','Nâng KT Cấp 3 & 5 để mở Nghịch Chuyển Thiên Mệnh và Linh Châu Hộ Mệnh; hỗ trợ Thiên Cơ AI 2.0 với 4 Văn Phong.']},
+      kt:{t:'Kim Thủ Chỉ & Chư Thiên Mô Phỏng',p:['Chư Thiên Mô Phỏng gồm 4 Thế Giới & 4 Khai Cục, đột phá tối đa 14 cảnh giới mà KHÔNG tốn Thọ Nguyên Bản Thể và KHÔNG cộng trực tiếp Tu Vi.','Kết thúc kiếp chọn 1 trong 3 Di Sản tinh gọn (Đạo Quả có Ngưỡng Giảm Dần effGf, Tẩy Cốt & Bảo Hiểm Đột Phá, Kỳ Vật & Linh Thú; hạng S+ chọn 2).','Mở khóa 12 Kết Cục & 8 Mạch Liên Kết Đa Thế Giới trong Đồ Giám để kích hoạt nhân quả xuyên không sang kiếp mới, dùng ⏳ Hồi Tố Thời Gian (1–3 lượt) sửa sai hoặc cứu tử kiếp.','Nâng KT Cấp 3 & 5 để mở Nghịch Chuyển Thiên Mệnh và Linh Châu Hộ Mệnh; hỗ trợ Thiên Cơ AI 2.0 với 4 Văn Phong.']},
       adv:{t:'Lịch Luyện 2D, Vạn Kiếp Tháp & Cổ Thần',p:['Chiến đấu trên Đấu Trường Thực Chiến 2D: tận dụng Né Hoàn Hảo, Linh Trụ chắn đạn và Vòng Linh Khí hồi MP.','Chinh phục Vạn Kiếp Tháp, khiêu chiến Cổ Thần Tam Biến và Đột Kích Liên Hoàn để lấy Khung Chân Dung & Bảo Vật.','Có thể xuất/nhập Mã Chiến Tích (DM2D-...) để đua Tàn Ảnh Liên Giới!']},
       shop:{t:'Tiên Thị Phồn Hoa 4 Phân Khu',p:['Vạn Bảo Các: Theo dõi Sóng Giá mỗi 5 năm để mua rẻ & bán đồ khớp sóng tới 70%; tích Uy Tín lên Lệnh Bài Khách Quý (Lv1→4).','Vạn Bảo Lâu: Đấu giá 4 lô (Áp Trục) & Ký Gửi Đấu Giá 3 hồi bán đồ Bách Nghệ lời 150%–300%.','Thạch Phường: Nhờ ta Soi Thạch trước rồi cắt 3 nhát tìm Thái Sơ Thần Nguyên!','Sạp Tán Tu & Quỷ Thị: Mặc cả nhặt lậu Cổ Vật & Vật Đổi Vật lấy Ngộ Đạo Sa.']},
       admin:{t:'Thiên Đạo Đài (Debug / Sandbox)',p:['Công cụ thử nghiệm nhanh tài nguyên, cảnh giới, công pháp, Sơn Môn và chạy test cân bằng runLab().']}
@@ -5690,8 +5742,8 @@ const spiritService={
     if(/tông|sơn môn|đệ tử|diễn võ|ủy thác/.test(q)){
       return intro+'Từ Nguyên Anh có thể Khai Tông Lập Phái: nâng Linh Mạch, chọn Tông Quy, bổ nhiệm Đại Đệ Tử & Chấp Sự để tối ưu Ủy Thác. Mỗi năm nhớ Chỉ Điểm Đệ Tử, giải Sự Kiện Sư Đồ và thủ thành Diễn Võ Đài 2D kiếm Thanh Danh!';
     }
-    if(/kim thủ chỉ|mô phỏng|thần thông|đạo quả|tinh linh|hồi tố|đồ giám|biên niên/.test(q)){
-      return intro+'Chư Thiên Mô Phỏng không tốn Thọ Nguyên Bản Thể! Bạn có thể chọn 4 Thế Giới & 4 Khai Cục, dùng ⏳ Hồi Tố Thời Gian để sửa sai hoặc cứu tử kiếp, và mở khóa 12 Kết Cục trong Đồ Giám để cộng Đạo Quả vĩnh viễn. Ta còn có 3 Thần Thông: Thiên Cơ Chi Nhãn (KT1), Nghịch Chuyển Thiên Mệnh (KT3) và Linh Châu Hộ Mệnh (KT5)!';
+    if(/kim thủ chỉ|mô phỏng|thần thông|đạo quả|tinh linh|hồi tố|đồ giám|biên niên|liên kết|đa thế giới/.test(q)){
+      return intro+'Chư Thiên Mô Phỏng không tốn Thọ Nguyên Bản Thể và không cộng trực tiếp Tu Vi! Kết thúc kiếp chọn 3 Di Sản tinh gọn (Đạo Quả có ngưỡng giảm dần effGf, Tẩy Cốt & Bảo Hiểm Đột Phá, Kỳ Vật & Linh Thú). Mở khóa 12 Kết Cục để kích hoạt 8 Mạch Liên Kết Đa Thế Giới xuyên sang kiếp mới, dùng ⏳ Hồi Tố Thời Gian cứu kiếp và 3 Thần Thông của ta!';
     }
     if(/đột phá|tu luyện|thiên kiếp|tâm ma|đan độc/.test(q)){
       return intro+'Khi Tu Vi tầng 9 đầy, hãy xóa sạch Tâm Ma, giữ Đan Độc thấp và mang theo Trận Pháp/Đan Phá Cảnh để xung kích Thiên Phẩm (+Căn Cơ Đạo Cơ & mở Đạo Ấn).';
@@ -5756,7 +5808,7 @@ const spiritService={
 
 
 /* ===== THÀNH TỰU, SAO LƯU & MIGRATE HỢP NHẤT ===== */
-const ACH=[['kd','Đạt Kim Đan',x=>x.realm>=2],['na','Đạt Nguyên Anh',x=>x.realm>=3],['ht','Đạt Hóa Thần',x=>x.realm>=4],['th','Sống trên 1000 tuổi',x=>x.age>=1000],['tt','Sở hữu thiên phú Thất Thải',x=>x.tal.some(t=>TD[t.id].r===6)],['sss','Đạt hạng SSS mô phỏng',x=>x.best===8],['sm','Hoàn thành 5 lần mô phỏng',x=>x.hist.length>=5],['lw','Thắng 10 trận Lịch Luyện',x=>(x.wins||0)>=10],['gd','Sở hữu 5.000 Linh Thạch',x=>x.stones>=5000],['tw10','Chinh phục Tầng 10 Vạn Kiếp Tháp',x=>(x.towerFloor||0)>=10],['wb1','Trảm sát Cổ Thần Tam Biến',x=>Object.values(x.wbWins||{}).some(v=>v>0)],['rush1','Phá đảo Đột Kích Liên Hoàn (4 Cổ Thần)',x=>!!(x.arenaRec&&x.arenaRec.rushBest&&x.arenaRec.rushBest.clears>=1)],['pd1','Thời Không Tĩnh Lặng (≥ 3 Né Hoàn Hảo trong 1 trận)',x=>!!(x.arenaRec&&(x.arenaRec.bestPerfectDodge||0)>=3)],['pd2','Thân Pháp Nhập Vi (Tích lũy 25 Né Hoàn Hảo)',x=>!!(x.arenaRec&&(x.arenaRec.totalPerfectDodges||0)>=25)],['sect_el','Trưởng Lão Tông Môn (hoặc Khai Tông Lập Phái)',x=>!!x.ownSect||!!(x.sect&&sectService.curRank(x)>=3)],['pt_harem','Hồng Nhan Tri Kỷ (Kết duyên ≥ 3 Đạo Lữ)',x=>compService.bondedList(x).length>=3],['pt_all','Vạn Hoa Tùng Trung (Kết duyên đủ 6 Đạo Lữ)',x=>compService.bondedList(x).length>=6],['pet_all','Vạn Thú Quy Tâm (Thu phục đủ 5 Linh Thú Ngũ Hành)',x=>PETS.every(p=>x.pets&&x.pets[p.id]>0)],['tec_rev','Nghịch Thiên Tu Đạo (Nghịch Luyện ≥3 tầng 1 Công Pháp)',x=>Object.keys(x.tech||{}).some(id=>techniqueService.stanceInfo(x,id).isRev)],['tec_cycle','Đại Chu Thiên (Kích hoạt Đại Chu Thiên Luân Chuyển với 3 Công Pháp Tương Sinh)',x=>techniqueService.cycleInfo(x).kind==='grand'],['tec_aff','Bí Pháp Đại Thành (Sở hữu Từ Điều Thiên Phẩm trên Công Pháp)',x=>Object.values(x.tech||{}).some(t=>Array.isArray(t.aff)&&t.aff.some(a=>a.r===2))],['tec_imp','Thanh Xuất Vu Lam (Suy diễn thành công Cải Lương Mạch vượt nguyên bản)',x=>Object.values(x.tech||{}).some(t=>Array.isArray(t.qual)&&t.qual.includes(1))],['own_holy','Tiên Đạo Thánh Địa (Sơn Môn tự lập đạt Thanh Danh ≥ 1.200)',x=>!!(x.ownSect&&(x.ownSect.fame||0)>=1200)],['own_def5','Hộ Sơn Chi Chủ (Vượt qua Đợt 5 Thủ Hộ Sơn Môn)',x=>!!(x.ownSect&&(x.ownSect.defWave||0)>=5)],['sp_bond','Linh Hồn Cộng Hưởng (Độ Thân Mật Tinh Linh đạt Cấp 4)',x=>!!(x.spirit&&(x.spirit.aff||0)>=220)],['shop_vip','Tử Kim Khách Khanh (Đạt Lệnh Bài Tử Kim tại Vạn Bảo Lâu)',x=>(x.shopRep||0)>=1000],['shop_consign','Thương Đạo Cự Phách (Ký gửi đấu giá bán được ≥ 5.000 Linh Thạch)',x=>!!(x.ach&&x.ach.shop_consign)],['shop_stone','Thần Nhãn Giải Thạch (Cắt trúng Thái Sơ Thần Nguyên tại Thạch Phường)',x=>!!(x.ach&&x.ach.shop_stone)],['shop_steal','Pháp Nhãn Nhặt Lậu (Nhặt lậu thành công Đại Cơ Duyên tại Sạp Tán Tu)',x=>!!(x.ach&&x.ach.shop_steal)],['trib_perf','Lôi Kiếp Vô Thương (Độ Kiếp 2D Hoàn Mỹ giữ ≥70% Sinh Mệnh hoặc ≥2 Né Hoàn Hảo)',x=>!!(x.ach&&x.ach.trib_perf)],['sim_rewind','Nghịch Chuyển Thời Không (Dùng Hồi Tố Thời Gian trong Mô Phỏng)',x=>!!(x.simCodex&&(x.simCodex.totalRewinds||0)>=1)],['sim_codex','Chư Thiên Kiến Chứng (Mở khóa ≥ 4 Kết Cục trong Đồ Giám Mô Phỏng)',x=>!!(x.simCodex&&Object.keys(x.simCodex.endings||{}).length>=4)]];
+const ACH=[['kd','Đạt Kim Đan',x=>x.realm>=2],['na','Đạt Nguyên Anh',x=>x.realm>=3],['ht','Đạt Hóa Thần',x=>x.realm>=4],['th','Sống trên 1000 tuổi',x=>x.age>=1000],['tt','Sở hữu thiên phú Thất Thải',x=>x.tal.some(t=>TD[t.id].r===6)],['sss','Đạt hạng SSS mô phỏng',x=>x.best===8],['sm','Hoàn thành 5 lần mô phỏng',x=>x.hist.length>=5],['lw','Thắng 10 trận Lịch Luyện',x=>(x.wins||0)>=10],['gd','Sở hữu 5.000 Linh Thạch',x=>x.stones>=5000],['tw10','Chinh phục Tầng 10 Vạn Kiếp Tháp',x=>(x.towerFloor||0)>=10],['wb1','Trảm sát Cổ Thần Tam Biến',x=>Object.values(x.wbWins||{}).some(v=>v>0)],['rush1','Phá đảo Đột Kích Liên Hoàn (4 Cổ Thần)',x=>!!(x.arenaRec&&x.arenaRec.rushBest&&x.arenaRec.rushBest.clears>=1)],['pd1','Thời Không Tĩnh Lặng (≥ 3 Né Hoàn Hảo trong 1 trận)',x=>!!(x.arenaRec&&(x.arenaRec.bestPerfectDodge||0)>=3)],['pd2','Thân Pháp Nhập Vi (Tích lũy 25 Né Hoàn Hảo)',x=>!!(x.arenaRec&&(x.arenaRec.totalPerfectDodges||0)>=25)],['sect_el','Trưởng Lão Tông Môn (hoặc Khai Tông Lập Phái)',x=>!!x.ownSect||!!(x.sect&&sectService.curRank(x)>=3)],['pt_harem','Hồng Nhan Tri Kỷ (Kết duyên ≥ 3 Đạo Lữ)',x=>compService.bondedList(x).length>=3],['pt_all','Vạn Hoa Tùng Trung (Kết duyên đủ 6 Đạo Lữ)',x=>compService.bondedList(x).length>=6],['pet_all','Vạn Thú Quy Tâm (Thu phục đủ 5 Linh Thú Ngũ Hành)',x=>PETS.every(p=>x.pets&&x.pets[p.id]>0)],['tec_rev','Nghịch Thiên Tu Đạo (Nghịch Luyện ≥3 tầng 1 Công Pháp)',x=>Object.keys(x.tech||{}).some(id=>techniqueService.stanceInfo(x,id).isRev)],['tec_cycle','Đại Chu Thiên (Kích hoạt Đại Chu Thiên Luân Chuyển với 3 Công Pháp Tương Sinh)',x=>techniqueService.cycleInfo(x).kind==='grand'],['tec_aff','Bí Pháp Đại Thành (Sở hữu Từ Điều Thiên Phẩm trên Công Pháp)',x=>Object.values(x.tech||{}).some(t=>Array.isArray(t.aff)&&t.aff.some(a=>a.r===2))],['tec_imp','Thanh Xuất Vu Lam (Suy diễn thành công Cải Lương Mạch vượt nguyên bản)',x=>Object.values(x.tech||{}).some(t=>Array.isArray(t.qual)&&t.qual.includes(1))],['own_holy','Tiên Đạo Thánh Địa (Sơn Môn tự lập đạt Thanh Danh ≥ 1.200)',x=>!!(x.ownSect&&(x.ownSect.fame||0)>=1200)],['own_def5','Hộ Sơn Chi Chủ (Vượt qua Đợt 5 Thủ Hộ Sơn Môn)',x=>!!(x.ownSect&&(x.ownSect.defWave||0)>=5)],['sp_bond','Linh Hồn Cộng Hưởng (Độ Thân Mật Tinh Linh đạt Cấp 4)',x=>!!(x.spirit&&(x.spirit.aff||0)>=220)],['shop_vip','Tử Kim Khách Khanh (Đạt Lệnh Bài Tử Kim tại Vạn Bảo Lâu)',x=>(x.shopRep||0)>=1000],['shop_consign','Thương Đạo Cự Phách (Ký gửi đấu giá bán được ≥ 5.000 Linh Thạch)',x=>!!(x.ach&&x.ach.shop_consign)],['shop_stone','Thần Nhãn Giải Thạch (Cắt trúng Thái Sơ Thần Nguyên tại Thạch Phường)',x=>!!(x.ach&&x.ach.shop_stone)],['shop_steal','Pháp Nhãn Nhặt Lậu (Nhặt lậu thành công Đại Cơ Duyên tại Sạp Tán Tu)',x=>!!(x.ach&&x.ach.shop_steal)],['trib_perf','Lôi Kiếp Vô Thương (Độ Kiếp 2D Hoàn Mỹ giữ ≥70% Sinh Mệnh hoặc ≥2 Né Hoàn Hảo)',x=>!!(x.ach&&x.ach.trib_perf)],['sim_rewind','Nghịch Chuyển Thời Không (Dùng Hồi Tố Thời Gian trong Mô Phỏng)',x=>!!(x.simCodex&&(x.simCodex.totalRewinds||0)>=1)],['sim_codex','Chư Thiên Kiến Chứng (Mở khóa ≥ 4 Kết Cục trong Đồ Giám Mô Phỏng)',x=>!!(x.simCodex&&Object.keys(x.simCodex.endings||{}).length>=4)],['sim_cross','Nhân Quả Chư Thiên (Kích hoạt ≥ 3 Bí Mật Liên Kết Đa Thế Giới)',x=>!!(x.simCodex&&Object.keys(x.simCodex.crossLinks||{}).length>=3)]];
 const achievementService={check(x){ACH.forEach(a=>{if(!x.ach[a[0]]&&a[2](x)){x.ach[a[0]]=true;toast('🏆 Thành tựu: '+a[1],'ach')}})}};
 
 const TK='msns_theme_v1',UT={preset:0,bg:'#10131f',ac:'#f59e0b',font:0,size:1,dens:0,glow:true,blur:true},UP={banner:0,decor:0,status:'',emo:'🧘'},UC={av:'',bn:'',wp:'',wo:70,wb:4,vol:60,trk:0,auto:true,on:false,cn:'',dynBgm:true};
@@ -5819,10 +5871,11 @@ function migrate(){
   if(typeof s.ngoSand!=='number'||s.ngoSand<0)s.ngoSand=0;
   s.qiDev=clamp(typeof s.qiDev==='number'?s.qiDev:0,0,100);
   s.fuCodex=Array.isArray(s.fuCodex)?s.fuCodex:[];
-  s.simCodex=Object.assign({endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{}},s.simCodex&&typeof s.simCodex==='object'?s.simCodex:{});
+  s.simCodex=Object.assign({endings:{},worlds:{},origins:{},crossLinks:{},totalRewinds:0,milestones:{}},s.simCodex&&typeof s.simCodex==='object'?s.simCodex:{});
   if(!s.simCodex.endings||typeof s.simCodex.endings!=='object')s.simCodex.endings={};
   if(!s.simCodex.worlds||typeof s.simCodex.worlds!=='object')s.simCodex.worlds={};
   if(!s.simCodex.origins||typeof s.simCodex.origins!=='object')s.simCodex.origins={};
+  if(!s.simCodex.crossLinks||typeof s.simCodex.crossLinks!=='object')s.simCodex.crossLinks={};
   if(!s.simCodex.milestones||typeof s.simCodex.milestones!=='object')s.simCodex.milestones={};
   s.simCodex.totalRewinds=s.simCodex.totalRewinds||0;
   s.simChron=Array.isArray(s.simChron)?s.simChron.slice(0,12):[];
@@ -5830,7 +5883,7 @@ function migrate(){
   if(s.sim&&s.sim.phase==='run'&&!s.sim.cur&&!s.sim.sub)s.sim=null;
   if(s.sim&&s.sim.phase==='run'&&!s.sim.sub)initSim(s,0);
   if(s.sim&&s.sim.phase==='done'){s.sim.phase='legacy';s.sim.lg=[]}
-  if(s.sim){const m=s.sim;m.world=m.world&&SIM_WORLDS.some(w=>w.id===m.world)?m.world:'pham';m.origin=m.origin&&SIM_ORIGINS.some(o=>o.id===m.origin)?m.origin:'tan';m.peakRl=Math.max(m.peakRl||0,m.rl||0);m.snaps=Array.isArray(m.snaps)?m.snaps:[];m.tl=Array.isArray(m.tl)?m.tl:[];m.rewindsLeft=typeof m.rewindsLeft==='number'?m.rewindsLeft:rewardIntegrationService.rewindCap(s);m.rewindsUsed=m.rewindsUsed||0;m.canRewindDeath=!!m.canRewindDeath;m.aiSummary=typeof m.aiSummary==='string'?m.aiSummary:'';m.aiMk=m.aiMk||0;m.aiTurn=m.aiTurn||0;m.aiN=m.aiN||0;m.aiFail=m.aiFail||0;m.aiLt=m.aiLt||0;m.aiLast=m.aiLast||null;if(m.sub==='aiwait'){m.sub='act';m.cur=null}if(m.cur&&m.cur.ai&&!(Array.isArray(m.cur.o)&&m.cur.o.length>=2)){m.sub='act';m.cur=null}}
+  if(s.sim){const m=s.sim;m.world=m.world&&SIM_WORLDS.some(w=>w.id===m.world)?m.world:'pham';m.origin=m.origin&&SIM_ORIGINS.some(o=>o.id===m.origin)?m.origin:'tan';m.peakRl=Math.max(m.peakRl||0,m.rl||0);m.snaps=Array.isArray(m.snaps)?m.snaps:[];m.tl=Array.isArray(m.tl)?m.tl:[];m.rewindsLeft=typeof m.rewindsLeft==='number'?m.rewindsLeft:rewardIntegrationService.rewindCap(s);m.rewindsUsed=m.rewindsUsed||0;m.canRewindDeath=!!m.canRewindDeath;m.cwActive=Array.isArray(m.cwActive)?m.cwActive:[];m.cwDone=m.cwDone&&typeof m.cwDone==='object'?m.cwDone:{};m.cwSand=m.cwSand||0;if(Array.isArray(m.lg))m.lg=m.lg.filter(k=>k!=='xp');m.aiSummary=typeof m.aiSummary==='string'?m.aiSummary:'';m.aiMk=m.aiMk||0;m.aiTurn=m.aiTurn||0;m.aiN=m.aiN||0;m.aiFail=m.aiFail||0;m.aiLt=m.aiLt||0;m.aiLast=m.aiLast||null;if(m.sub==='aiwait'){m.sub='act';m.cur=null}if(m.cur&&m.cur.ai&&!(Array.isArray(m.cur.o)&&m.cur.o.length>=2)){m.sub='act';m.cur=null}}
   s.hist.forEach(h=>{if(h&&typeof h.ai!=='number')h.ai=0});
   s.saveId=s.saveId||uid();
   s.rev=typeof s.rev==='number'?s.rev:1;
@@ -6318,7 +6371,7 @@ function vChar(){
     return`<div class="st-c${isP?' pri':isS?' sub':''}" data-tip="stat|${k}"><div class="st-lbl"><span>${SN[k]}</span>${isP?'<span style="color:var(--gold)">★</span>':isS?'<span style="color:var(--jade)">☆</span>':''}</div><div class="st-val"><b>${st.attr[k]}</b>${dNum?`<span class="st-d ${dNum>0?'pos':'neg'}">${dNum>0?'+':''}${dNum}</span>`:''}</div></div>`;
   }).join('');
   const mid=`<div class="pn"><h3>Tu luyện</h3><div style="font-size:calc(var(--fs)*1.333);color:var(--jade)">${realmName(s)} · Tầng ${s.layer+1}</div><div class="bar"><i style="width:${clamp(s.xp/n*100,0,100)}%"></i></div><div class="row mu"><span>Tu vi ${s.xp.toLocaleString('vi-VN')}/${n.toLocaleString('vi-VN')} (tổng ${s.total.toLocaleString('vi-VN')})</span><span class='${s.age>cultivationService.life(s)*.8?'warn':''}'>Thọ nguyên ${s.age}/${cultivationService.life(s)}</span></div><div class="row"><span>Đạo lộ: <b style="color:var(--gold)">${pathIconHtml(pt.id,'sm')}${pt.n}</b>${spt?` · Phụ: <b>${pathIconHtml(spt.id,'sm')}${spt.n}</b>`:''}</span><span>${r.n}</span></div><div class="row"><span>Thể chất: ${b.n}</span><span class="mu">${esc(pt.tag)}</span></div>${s.tm?'<div class="bad">⚠ Đang nhiễm tâm ma</div>':''}</div>
-  <div class="pn"><div class="row" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">Thuộc tính · ${pathIconHtml(pt.id,'sm')}${pt.n}</h3><span class="mu" style="font-size:11px">★ Bản mệnh · Rê chuột xem chi tiết</span></div><div class="st">${attrBoxes}</div><div class="st-cols"><div><div class="st-sec"><div class="st-hd"><span>Tấn Công</span></div><div class="st-list">${sRow('luc','Sức mạnh',st.luc.toLocaleString('vi-VN'),'c-gold')}${sRow('crit','Bạo kích',Math.round(st.crit*100)+'%')}${sRow('critDmg','Sát thương Bạo kích',Math.round((st.critDmg||1.5)*100)+'%')}${sRow('pen','Xuyên giáp',Math.round(st.pen*100)+'%')}${sRow('toc','Tốc độ',st.toc.toLocaleString('vi-VN'),'c-sky')}</div></div><div class="st-sec"><div class="st-hd"><span>Tu Hành</span></div><div class="st-list">${sRow('tc','Tốc độ bế quan','+'+Math.round(st.tc*100)+'%','c-jade')}${sRow('sup','Kháng uy áp','-'+Math.round(((s.gfSup||0)+(st.sup||0))*100)+'%','c-jade')}</div></div></div><div><div class="st-sec"><div class="st-hd"><span>Phòng Thủ</span></div><div class="st-list">${sRow('maxHp','Sinh mệnh',st.maxHp.toLocaleString('vi-VN'),'c-rose')}${sRow('maxMp','Linh lực',st.maxMp.toLocaleString('vi-VN'),'c-sky')}${sRow('thu','Phòng ngự',st.thu.toLocaleString('vi-VN'))}${sRow('dodge','Né tránh',Math.round((st.dodge||0)*100)+'%')}</div></div><div class="st-sec"><div class="st-hd"><span>Căn Cơ &amp; Bổ Trợ</span></div><div class="st-list">${sRow('realmMul','Hệ số cảnh giới','×'+st.realmMul.toFixed(1),'c-gold')}${sRow('daoMul','Căn cơ Đạo cơ','+'+Math.round((s.daoMul||0)*100)+'%','c-jade')}${sRow('pb','Bổ trợ đột phá','+'+Math.round((st.pb||0)*100)+'%','c-jade')}</div></div></div></div><div class="st-foot"><b>${pathIconHtml(pt.id,'sm')}Cộng hưởng ${pt.n}:</b> <span class="mu">${esc(pt.passive)}</span>${spt?`<div class="mu" style="margin-top:2px">☆ <b>Kiêm Tu ${pathIconHtml(spt.id,'sm')}${spt.n} (45%):</b> ${esc(spt.passive)}</div>`:''}${(s.daoAn||[]).length?`<div class="mu" style="margin-top:3px">🌟 <b>Đạo Ấn:</b> ${(s.daoAn||[]).map(id=>DAO_AN_MAP[id]?`<span class="chip on" style="padding:1px 7px;font-size:11px">${daoIconHtml(id,'sm')}${esc(DAO_AN_MAP[id].n)}</span>`:'').join(' ')}</div>`:''}${(s.gfRuns||s.gfBuff||s.gfSup)?`<div class="ok" style="margin-top:2px">✨ Đạo Quả Bàn Tay Vàng (${s.gfRuns||0} kiếp): +${Math.round((s.gfBuff||0)*100)}% toàn chỉ số · -${Math.round((s.gfSup||0)*100)}% Uy Áp</div>`:''}</div></div>
+  <div class="pn"><div class="row" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">Thuộc tính · ${pathIconHtml(pt.id,'sm')}${pt.n}</h3><span class="mu" style="font-size:11px">★ Bản mệnh · Rê chuột xem chi tiết</span></div><div class="st">${attrBoxes}</div><div class="st-cols"><div><div class="st-sec"><div class="st-hd"><span>Tấn Công</span></div><div class="st-list">${sRow('luc','Sức mạnh',st.luc.toLocaleString('vi-VN'),'c-gold')}${sRow('crit','Bạo kích',Math.round(st.crit*100)+'%')}${sRow('critDmg','Sát thương Bạo kích',Math.round((st.critDmg||1.5)*100)+'%')}${sRow('pen','Xuyên giáp',Math.round(st.pen*100)+'%')}${sRow('toc','Tốc độ',st.toc.toLocaleString('vi-VN'),'c-sky')}</div></div><div class="st-sec"><div class="st-hd"><span>Tu Hành</span></div><div class="st-list">${sRow('tc','Tốc độ bế quan','+'+Math.round(st.tc*100)+'%','c-jade')}${sRow('sup','Kháng uy áp','-'+Math.round(((s.gfSup||0)+(st.sup||0))*100)+'%','c-jade')}</div></div></div><div><div class="st-sec"><div class="st-hd"><span>Phòng Thủ</span></div><div class="st-list">${sRow('maxHp','Sinh mệnh',st.maxHp.toLocaleString('vi-VN'),'c-rose')}${sRow('maxMp','Linh lực',st.maxMp.toLocaleString('vi-VN'),'c-sky')}${sRow('thu','Phòng ngự',st.thu.toLocaleString('vi-VN'))}${sRow('dodge','Né tránh',Math.round((st.dodge||0)*100)+'%')}</div></div><div class="st-sec"><div class="st-hd"><span>Căn Cơ &amp; Bổ Trợ</span></div><div class="st-list">${sRow('realmMul','Hệ số cảnh giới','×'+st.realmMul.toFixed(1),'c-gold')}${sRow('daoMul','Căn cơ Đạo cơ','+'+Math.round((s.daoMul||0)*100)+'%','c-jade')}${sRow('pb','Bổ trợ đột phá','+'+Math.round((st.pb||0)*100)+'%','c-jade')}</div></div></div></div><div class="st-foot"><b>${pathIconHtml(pt.id,'sm')}Cộng hưởng ${pt.n}:</b> <span class="mu">${esc(pt.passive)}</span>${spt?`<div class="mu" style="margin-top:2px">☆ <b>Kiêm Tu ${pathIconHtml(spt.id,'sm')}${spt.n} (45%):</b> ${esc(spt.passive)}</div>`:''}${(s.daoAn||[]).length?`<div class="mu" style="margin-top:3px">🌟 <b>Đạo Ấn:</b> ${(s.daoAn||[]).map(id=>DAO_AN_MAP[id]?`<span class="chip on" style="padding:1px 7px;font-size:11px">${daoIconHtml(id,'sm')}${esc(DAO_AN_MAP[id].n)}</span>`:'').join(' ')}</div>`:''}${(s.gfRuns||s.gfBuff||s.gfSup)?`<div class="ok" style="margin-top:2px">✨ Đạo Quả Bàn Tay Vàng (${s.gfRuns||0} kiếp): +${Math.round(st.effGf*100)}% toàn chỉ số${(s.gfBuff||0)>.6?` (gốc +${Math.round((s.gfBuff||0)*100)}%)`:''} · -${Math.round((s.gfSup||0)*100)}% Uy Áp</div>`:''}</div></div>
   <div class="pn"><h3>Khí vận &amp; Nhân quả</h3><div class="row"><span>Mệnh cách</span><span>${destinyService.dest(s)}</span></div><div class="row"><span>Khí vận / Nhân quả / Nghiệp lực</span><span>${s.van} / ${s.nq} / ${s.ng}</span></div><div class="row"><span>Tỷ lệ gặp cơ duyên</span><span>${destinyService.chance(s).toFixed(1)}%</span></div>${btn('seek','','Tầm Cơ Duyên (30 Linh Thạch)')}</div>`;
   const act=talentInventoryService.active(s),right=`<div class="pn"><h3>Thiên phú kích hoạt (${act.length}/${talentInventoryService.slots(s)})</h3><div style="display:flex;flex-direction:column;gap:6px">${act.map(t=>{const d=TD[t.id];return cCard(d.r,'tal|'+t.u,d.n,`<span>Lv${t.lv}</span><span class="c-bdg on">Đang bật</span>`,'',true,talIconHtml(d.id))}).join('')||'<span class="mu">Chưa kích hoạt thiên phú nào</span>'}</div></div>
   <div class="pn"><h3>Trang bị</h3>${EQT.map(t=>{const d=eqName(s,t),eqI=s.eq[t]&&s.inv.find(x=>x.u===s.eq[t]);return `<div class="row"><span>${TL[t]}</span><span>${d?`${eqI?itemIconHtml(eqI.id,'sm'):''}<span style="color:${RC[d.r]}">${d.n}</span> ${btn('uneq',t,'Tháo')}`:'<span class="mu">trống</span>'}</span></div>`}).join('')}</div>`;
@@ -6498,10 +6551,10 @@ function buildDet(kind,id,isHover=false){
       maxMp:{r:2,t:`Linh lực (MP): ${st.maxMp.toLocaleString('vi-VN')}`,s:'Nguồn năng lượng thi triển Tuyệt kỹ & Hộ Thể',d:`Tính từ <b>Linh Căn</b> (${st.attr.linh}) & <b>Thần Hồn</b> (${st.attr.than}) × Hệ số Cảnh Giới <b>×${st.realmMul.toFixed(1)}</b>.`,m:'Trong Đấu Trường Thực Chiến: đứng Vòng Linh Khí (+220% MP/s) hoặc Né Hoàn Hảo (+15% MP tức thì).'},
       thu:{r:2,t:`Phòng ngự (Thủ): ${st.thu.toLocaleString('vi-VN')}`,s:'Giảm sát thương nhận vào & tăng sức chịu Thiên Kiếp',d:`Quy đổi từ Cốt Cách theo Đạo Lộ <b>${pt.n}</b>, Giáp/Pháp Bảo, Trận Pháp Hộ Sơn/Hỗn Độn & Tông Môn.${wPen}`,m:'Phòng ngự càng cao, đòn đánh địch và lôi kiếp Đột phá càng bị cắt giảm mạnh.'},
       dodge:{r:2,t:`Né tránh: ${Math.round((st.dodge||0)*100)}%`,s:'Tỷ lệ né đòn thụ động (tối đa 60%)',d:`Tính từ <b>Khí Vận</b> (${st.attr.van}) và <b>Linh Căn</b> (${st.attr.linh}) cùng bổ trợ Đạo Lộ.`,m:'Trên Đấu Trường Thực Chiến còn có thể chủ động Lướt Né (Space) để kích hoạt Né Hoàn Hảo!'},
-      tc:{r:2,t:`Tốc độ bế quan: +${Math.round(st.tc*100)}%`,s:'Tăng Tu Vi thu nhận khi Bế quan / Trường Sinh Đạo (Ngưỡng Giảm Dần +80%)',d:`Tổng hợp từ Thiên phú, Công pháp, Trận Pháp, Tông Môn, Linh Thú & Đạo Lộ.`,m:'Ám thương (-10%/tầng) và Đan độc cao sẽ làm chậm tốc độ bế quan thực tế.'},
+      tc:{r:2,t:`Tốc độ bế quan: +${Math.round(st.tc*100)}%`,s:'Tăng Tu Vi thu nhận khi Bế quan / Trường Sinh Đạo (Ngưỡng Giảm Dần +65%)',d:`Tổng hợp từ Thiên phú, Công pháp, Trận Pháp, Tông Môn, Linh Thú & Đạo Lộ.`,m:'Ám thương (-10%/tầng) và Đan độc cao sẽ làm chậm tốc độ bế quan thực tế.'},
       sup:{r:3,t:`Kháng uy áp: -${Math.round(((s.gfSup||0)+(st.sup||0))*100)}%`,s:'Giảm bất lợi khi đánh vượt Đại Cảnh Giới',d:`Đạo Quả Bàn Tay Vàng: <b>-${Math.round((s.gfSup||0)*100)}%</b> · Đạo Lộ & Đạo Ấn: <b>-${Math.round((st.sup||0)*100)}%</b>.`,m:'Giúp gây sát thương tốt hơn và chịu ít sát thương hơn trước kẻ địch cao cảnh giới.'},
-      realmMul:{r:4,t:`Hệ số cảnh giới: ×${st.realmMul.toFixed(1)}`,s:`${realmName(s)} · Tầng ${s.layer+1}/9`,d:`Mỗi Đại Cảnh Giới nhân <b>×2.05</b> sức mạnh gốc, mỗi tầng nhỏ cộng thêm <b>+10%</b> (2.05^${s.realm} × ${(1+s.layer*.1).toFixed(1)}).`,m:'Đột phá Đại Cảnh Giới là bước nhảy chiến lực lớn nhất.'},
-      daoMul:{r:4,t:`Căn cơ Đạo cơ: +${Math.round((s.daoMul||0)*100)}%`,s:'Bội số vĩnh viễn tích lũy từ Đột phá Địa/Thiên Phẩm',d:`Nhân trực tiếp lên Sinh mệnh, Linh lực, Sức mạnh, Phòng ngự & Tốc độ (Ngưỡng Giảm Dần tại +65%).`,m:'Chọn Đột Phá Địa Phẩm hoặc Thiên Phẩm khi lên Đại Cảnh để tích lũy vĩnh viễn.'},
+      realmMul:{r:4,t:`Hệ số cảnh giới: ×${st.realmMul.toFixed(1)}`,s:`${realmName(s)} · Tầng ${s.layer+1}/9`,d:`Mỗi Đại Cảnh Giới nhân <b>×1.98</b> sức mạnh gốc, mỗi tầng nhỏ cộng thêm <b>+8.5%</b> (1.98^${s.realm} × ${(1+s.layer*.085).toFixed(2)}).`,m:'Đột phá Đại Cảnh Giới là bước nhảy chiến lực lớn nhất.'},
+      daoMul:{r:4,t:`Căn cơ Đạo cơ: +${Math.round((s.daoMul||0)*100)}%`,s:'Bội số vĩnh viễn tích lũy từ Đột phá Địa/Thiên Phẩm',d:`Nhân trực tiếp lên Sinh mệnh, Linh lực, Sức mạnh, Phòng ngự & Tốc độ (Ngưỡng Giảm Dần tại +55%).`,m:'Chọn Đột Phá Địa Phẩm hoặc Thiên Phẩm khi lên Đại Cảnh để tích lũy vĩnh viễn.'},
       pb:{r:2,t:`Bổ trợ đột phá: +${Math.round((st.pb||0)*100)}%`,s:'Cộng thẳng vào tỷ lệ thành công nghi thức Đột phá',d:`Tổng hợp từ gia trì Tông Môn, Đồng Hành (Đạo Lữ hộ pháp), Đạo Lộ & Đạo Ấn.`,m:'Kết hợp thêm Phá Cảnh Đan và Bảo hiểm đột phá (+4%/lần trượt) để đạt tỷ lệ tối đa 95%.'}
     }[id];
     if(map)return{r:map.r,title:map.t,ico:'',sub:map.s,stat:map.d,meta:map.m,acts:''};
@@ -11150,7 +11203,7 @@ const UD=[{id:0,n:'Không khung',rq:'',ok:()=>true,h:''},
 {id:5,n:'Thất Thải Thần Quang',rq:'thành tựu Thiên phú Thất Thải, hoặc hạng SSS mô phỏng',ok:x=>!!(x.ach.tt||x.ach.sss),h:'<div class="dc rb7"></div>'},
 {id:6,n:'🏯 Vạn Kiếp Tháp Chủ',rq:'chinh phục Vạn Kiếp Tháp Tầng 10',ok:x=>(x.towerFloor||0)>=10,h:`<svg class="dc sp" viewBox="0 0 180 180"><circle cx="90" cy="90" r="85" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="10 5"/><circle cx="90" cy="90" r="78" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity=".75"/>${rg(6,a=>`<text x="90" y="18" transform="rotate(${a} 90 90)" text-anchor="middle" fill="#fde047" font-size="14">❖</text>`)}</svg>`},
 {id:7,n:'🐉 Trảm Cổ Thần Tôn',rq:'hạ 2 Cổ Thần Tam Biến hoặc 1 trận Thực Chiến Vô Thương Hoàn Hảo',ok:x=>Object.values(x.wbWins||{}).filter(v=>v>0).length>=2||!!(x.arenaRec&&x.arenaRec.perfectWins>=1),h:`<svg class="dc sq" viewBox="0 0 180 180"><circle cx="90" cy="90" r="85" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="12 4"/><circle cx="90" cy="90" r="79" fill="none" stroke="#fbbf24" stroke-width="1.6"/>${rg(4,a=>`<text x="90" y="20" transform="rotate(${a} 90 90)" text-anchor="middle" font-size="17">🐉</text>`)}</svg>`}];
-const ACI={kd:'💊',na:'👶',ht:'🌀',th:'⏳',tt:'🌈',sss:'👑',sm:'🎭',lw:'⚔',gd:'💎',tw10:'🏯',wb1:'🐉',rush1:'🔥',pd1:'⚡',pd2:'🌌',sect_el:'🏯',pt_harem:'💞',pt_all:'🌸',pet_all:'🐾',tec_rev:'🩸',tec_cycle:'☯',tec_aff:'✨',tec_imp:'🌟',own_holy:'🏔',own_def5:'🛡',sim_rewind:'⏳',sim_codex:'📖'},UE=['🧘','⚔','🔥','🍵','🌙','📜','☯','💤'],UQ=[['🧘','Đang bế quan xung kích Kim Đan'],['⚔','Tìm đối thủ luận kiếm'],['🔥','Luyện đan xin đừng làm phiền']];
+const ACI={kd:'💊',na:'👶',ht:'🌀',th:'⏳',tt:'🌈',sss:'👑',sm:'🎭',lw:'⚔',gd:'💎',tw10:'🏯',wb1:'🐉',rush1:'🔥',pd1:'⚡',pd2:'🌌',sect_el:'🏯',pt_harem:'💞',pt_all:'🌸',pet_all:'🐾',tec_rev:'🩸',tec_cycle:'☯',tec_aff:'✨',tec_imp:'🌟',own_holy:'🏔',own_def5:'🛡',sim_rewind:'⏳',sim_codex:'📖',sim_cross:'🌌'},UE=['🧘','⚔','🔥','🍵','🌙','📜','☯','💤'],UQ=[['🧘','Đang bế quan xung kích Kim Đan'],['⚔','Tìm đối thủ luận kiếm'],['🔥','Luyện đan xin đừng làm phiền']];
 function profileCard(){const p=s.profile,d=UD[p.decor],bd=ACH.filter(a=>s.ach[a[0]]);
 return `<div class="pn pc"><div class="bn" style="background:${s.uiCfg.bn?"center/cover no-repeat url('"+s.uiCfg.bn+"')":UB[p.banner][1]}" title="${UB[p.banner][0]}"></div><div class="avw">${avatar(s)}${d&&d.ok(s)?d.h:''}</div><div class="pb"><input id="nm" value="${esc(s.name)}" data-chg="name" aria-label="Tên nhân vật" style="width:100%;text-align:center;color:var(--gold);font-weight:bold"><div style="text-align:center"><span class="stt">${p.status?esc(p.emo)+' '+esc(p.status):'<span class="mu">Chưa đặt đạo hiệu</span>'}</span></div><div class="bdg">${bd.map(a=>`<span class="bg1" tabindex="0" data-t="${a[1]}" aria-label="${a[1]}">${ACI[a[0]]||'🏆'}</span>`).join('')||'<span class="mu">Chưa có huy hiệu</span>'}</div><div class="row"><span>Giới tính</span><span>${esc(s.gender)}</span></div><div class="row"><span>Tuổi</span><span>${s.age}</span></div><div class="row"><span>Thân phận</span><span>${characterService.identity(s)}</span></div><div class="row"><span>Danh hiệu</span><span>${characterService.title(s)}${s.reborn?' · Luân Hồi ×'+s.reborn:''}</span></div><div class="row"><span>Ngày tạo</span><span>${new Date(s.created).toLocaleDateString('vi-VN')}</span></div><div class="bt">${btn('pe','',ui.pe?'Đóng chỉnh sửa':'✎ Chỉnh hồ sơ')}</div>${ui.pe?profileEdit():''}</div></div>`}
 function qpickAv(cur){const mk=(list,off)=>`<div class="qpick">${list.map((a,i)=>`<button class="qchip ${cur===safeU(a.u)?'on':''}" data-a="qav" data-x="${off+i}"><img src="${a.u}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none'">${a.n}</button>`).join('')}</div>`;return`<div class="mu" style="margin-top:4px">Nam Tu Tiên</div>${mk(QCBH_AVATARS.nam,0)}<div class="mu" style="margin-top:4px">Nữ Tu Tiên</div>${mk(QCBH_AVATARS.nu,QCBH_AVATARS.nam.length)}`}
@@ -11419,7 +11472,7 @@ function vAdmin(){
       <div class="adm-attr-grid">${attrCards}</div>
       <div class="adm-grid3" style="margin-top:8px">
         <div class="adm-subbox"><div class="row"><span>Căn Cơ Đạo Cơ</span><b style="color:var(--jade)">+${Math.round((s.daoMul||0)*100)}%</b></div><div class="bt">${admBtn('ad_dao',.15,'+15%','ab-sm ab-jade')}${admBtn('ad_dao','max','Đỉnh +65%','ab-sm ab-gold')}${admBtn('ad_dao','clr','0%','ab-sm ab-rose')}</div></div>
-        <div class="adm-subbox"><div class="row"><span>Đạo Quả Chỉ Số</span><b style="color:var(--gold)">+${Math.round((s.gfBuff||0)*100)}%</b></div><div class="bt">${admBtn('ad_gfb',.1,'+10%','ab-sm ab-jade')}${admBtn('ad_gfb',.5,'+50%','ab-sm ab-gold')}${admBtn('ad_gfb','clr','0%','ab-sm ab-rose')}</div></div>
+        <div class="adm-subbox"><div class="row"><span>Đạo Quả Chỉ Số</span><b style="color:var(--gold)">+${Math.round(characterStatsService.compute(s).effGf*100)}% <small class="mu">(gốc +${Math.round((s.gfBuff||0)*100)}%)</small></b></div><div class="bt">${admBtn('ad_gfb',.1,'+10%','ab-sm ab-jade')}${admBtn('ad_gfb',.5,'+50%','ab-sm ab-gold')}${admBtn('ad_gfb','clr','0%','ab-sm ab-rose')}</div></div>
         <div class="adm-subbox"><div class="row"><span>Kháng Uy Áp Đạo Quả</span><b style="color:#38bdf8">-${Math.round((s.gfSup||0)*100)}%</b></div><div class="bt">${admBtn('ad_gfs',.1,'+10%','ab-sm ab-sky')}${admBtn('ad_gfs','max','Đỉnh 50%','ab-sm ab-gold')}${admBtn('ad_gfs','clr','0%','ab-sm ab-rose')}</div></div>
       </div>
     </div>
@@ -11485,7 +11538,7 @@ function vAdmin(){
     body=`<div class="adm-grid2">
       <div class="pn adm-sec"><h4>✨ Can Thiệp Mô Phỏng (Kim Thủ Chỉ)</h4>
         <div class="mu" style="margin-bottom:8px">${run?`Đang chạy kiếp mô phỏng · tuổi <b>${m.age}/${m.life}</b> · tu vi ${m.xp} · ${REALMS[m.rl]||''}.`:'Chưa có kiếp mô phỏng đang diễn ra (hãy mở tab Kim Thủ Chỉ để bắt đầu).'}</div>
-        <div class="bt">${admBtn('ad_sss','','🏆 Hoàn Thành Ngay Hạng SSS','ab-gold',!run)}${admBtn('ad_pts','','✨ +1.000 Điểm Mô Phỏng','ab-jade',!run)}${admBtn('ad_sim_rw','','⏳ +3 Lượt Hồi Tố','ab-sky',!run)}${admBtn('ad_sim_rl','','⬆ +1 Cảnh Giới Mô Phỏng','ab-jade',!run)}${admBtn('ad_sim_codex','','📖 Mở 12/12 Kết Cục Đồ Giám','ab-gold')}${admBtn('ad_sim_tien','','🌌 Mở Tiên Ma Cổ Chiến Trường','ab-sky')}</div>
+        <div class="bt">${admBtn('ad_sss','','🏆 Hoàn Thành Ngay Hạng SSS','ab-gold',!run)}${admBtn('ad_pts','','✨ +1.000 Điểm Mô Phỏng','ab-jade',!run)}${admBtn('ad_sim_rw','','⏳ +3 Lượt Hồi Tố','ab-sky',!run)}${admBtn('ad_sim_rl','','⬆ +1 Cảnh Giới Mô Phỏng','ab-jade',!run)}${admBtn('ad_sim_cw','','🌌 Kích Mạch Liên Giới','ab-sky',!run)}${admBtn('ad_sim_cw_all','','🌌 Mở 8/8 Mạch Liên Giới','ab-gold')}${admBtn('ad_sim_codex','','📖 Mở 12/12 Kết Cục Đồ Giám','ab-gold')}${admBtn('ad_sim_tien','','🌌 Mở Tiên Ma Cổ Chiến Trường','ab-sky')}</div>
       </div>
       <div class="pn adm-sec"><h4>🔮 Kiểm Thử Thiên Cơ AI</h4>
         <div class="mu" style="margin-bottom:8px">Trạng thái: ${thienCoAI.ready()?`<span class="ok">Sẵn sàng</span> · ${esc(thienCoAI.cfg.prov)} · ${esc(thienCoAI.model())}`:'Chưa cấu hình (Chế Độ Cổ Điển)'}${run?` · <b>${m.aiN||0}</b> biến cố AI · lỗi liên tiếp ${m.aiFail||0}/3`:''}. Khóa API tách biệt hoàn toàn, không nằm trong dữ liệu lưu.</div>
@@ -11757,6 +11810,7 @@ const A={
   sim_w:x=>rewardIntegrationService.setWorld(s,x),sim_o:x=>rewardIntegrationService.setOrigin(s,x),
   sim_rw:x=>rewardIntegrationService.rewind(s,x),
   sim_codex:()=>{ui.simModal=ui.simModal==='codex'?null:'codex'},
+  sim_ctab:x=>{ui.codexTab=x==='cross'?'cross':'endings'},
   sim_chron:x=>{const id=x||((s.simChron&&s.simChron[0]&&s.simChron[0].id)||'');ui.simModal={type:'chron',id};ui.simChronId=id},
   sim_mcls:()=>{ui.simModal=null},
   sim_tlflt:x=>{ui.simTlFlt=x==='key'?'key':'all'},
@@ -12027,14 +12081,16 @@ const A={
   ad_pts:()=>{const m=s.sim;if(!m||m.phase!=='run')return say('Cần đang trong giai đoạn Hành trình');m.xp+=26000;say('+1.000 Điểm Mô Phỏng')},
   ad_sim_rw:()=>{const m=s.sim;if(!m||m.phase!=='run')return say('Cần đang chạy mô phỏng');m.rewindsLeft=(m.rewindsLeft||0)+3;say('⏳ +3 lượt Hồi Tố Thời Gian')},
   ad_sim_rl:()=>{const m=s.sim;if(!m||m.phase!=='run')return say('Cần đang chạy mô phỏng');m.rl=Math.min(REALMS.length-1,(m.rl||0)+1);m.xp=Math.max(m.xp,TH[m.rl]);m.peakRl=Math.max(m.peakRl||0,m.rl);say('⬆ Cảnh giới mô phỏng đạt '+REALMS[m.rl])},
-  ad_sim_codex:()=>{s.simCodex=s.simCodex||{endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{}};SIM_ENDINGS.forEach(e=>{s.simCodex.endings[e.id]=(s.simCodex.endings[e.id]||0)+1});say('📖 Đã mở khóa toàn bộ 12/12 Kết Cục Đồ Giám!')},
+  ad_sim_codex:()=>{s.simCodex=s.simCodex||{endings:{},worlds:{},origins:{},crossLinks:{},totalRewinds:0,milestones:{}};SIM_ENDINGS.forEach(e=>{s.simCodex.endings[e.id]=(s.simCodex.endings[e.id]||0)+1});say('📖 Đã mở khóa toàn bộ 12/12 Kết Cục Đồ Giám!')},
+  ad_sim_cw:()=>{const m=s.sim;if(!m||m.phase!=='run')return say('Cần đang chạy mô phỏng');m.cwDone=m.cwDone||{};const lid=(m.cwActive||[]).find(id=>!m.cwDone[id])||CROSS_WORLD_LINKS.find(l=>l.targetWorlds.includes(m.world)&&!m.cwDone[l.id])?.id||CROSS_WORLD_LINKS[0].id;const L=CROSS_WORLD_LINKS.find(l=>l.id===lid);if(!L)return;m.cur={cw:L.id,t:'🌌 【Liên Kết Đa Thế Giới】 '+L.n,d:L.eventText,o:L.choices,h:['CW',L.secretChoice[0],L.secretChoice[1]],npc:L.npc,charName:L.charName,charTitle:L.charTitle,pre:'Sợi nhân quả từ kiếp trước ở một thế giới khác chợt cộng hưởng!'};m.sub='ev';say('🌌 Đã kích hoạt Mạch Liên Giới: '+L.n)},
+  ad_sim_cw_all:()=>{s.simCodex=s.simCodex||{endings:{},worlds:{},origins:{},crossLinks:{},totalRewinds:0,milestones:{}};s.simCodex.crossLinks=s.simCodex.crossLinks||{};CROSS_WORLD_LINKS.forEach(l=>{s.simCodex.crossLinks[l.id]=(s.simCodex.crossLinks[l.id]||0)+1;l.reqEndings.forEach(eid=>{s.simCodex.endings[eid]=s.simCodex.endings[eid]||1})});say('🌌 Đã mở khóa toàn bộ 8/8 Mạch Liên Kết Đa Thế Giới!')},
   ad_sim_tien:()=>{s.realm=Math.max(s.realm,3);s.kt=Math.max(s.kt,4);s.simPref=s.simPref||{};s.simPref.world='tien';say('🌌 Đã mở khóa & chọn Tiên Ma Cổ Chiến Trường (Nguyên Anh · KT4)!')},
   ad_cp:()=>{try{$('ad-json').select();navigator.clipboard.writeText($('ad-json').value);say('Đã sao chép dữ liệu JSON')}catch(e){say('Hãy chọn và sao chép thủ công')}},
   ad_json:()=>{try{const o=JSON.parse($('ad-json').value);if(!o||typeof o.realm!=='number'||!Array.isArray(o.tal)||typeof o.tech!=='object')throw 0;s=o;migrate();say('Đã ghi đè dữ liệu từ JSON')}catch(e){say('JSON không hợp lệ, dữ liệu giữ nguyên')}}
 };
 
 /* ===== SỰ KIỆN TOÀN CỤC ===== */
-const NO_TS={tab:1,brk_mode:1,trb_act:1,shop_tab:1,stone_cls:1,flt:1,cflt:1,crm:1,crav:1,gd_seed:1,ui:1,uic:1,aiopen:1,aitone:1,aisug:1,sim_codex:1,sim_chron:1,sim_mcls:1,sim_tlflt:1,sim_copy:1,sp_poke:1,sp_care:1,sp_toggle:1,sp_mini:1,sp_tab:1,sp_jump:1,sp_hide:1,sp_chat_clr:1,qsave:1,sv_open:1,sv_close:1,sv_slim:1,sv_dl:1,sv_link:1,sv_link_clr:1,sv_share:1,sv_load:1,sv_del:1,sv_leg:1,sv_imp_txt:1,sv_confirm:1,sv_cancel:1,gd_open:1,gd_tab:1,gd_close:1,gd_start_onboard:1,gd_skip_onboard:1,gd_start_wn:1,gd_next:1,gd_prev:1,gd_tour_end:1,gd_jump:1,adm_cls:1,det_open:1,det_cls:1,cr_pick_open:1,cr_pick_sel:1,cr_pick_flt:1,cr_pick_cls:1,ad_tab:1,ad_cat:1,ad_rar:1,ad_qset:1,sect_panel:1,sect_view:1,sect_wide:1,sect_zoom:1,pt_sel:1,pt_chat_clr:1,noop:1};
+const NO_TS={tab:1,brk_mode:1,trb_act:1,shop_tab:1,stone_cls:1,flt:1,cflt:1,crm:1,crav:1,gd_seed:1,ui:1,uic:1,aiopen:1,aitone:1,aisug:1,sim_codex:1,sim_ctab:1,sim_chron:1,sim_mcls:1,sim_tlflt:1,sim_copy:1,sp_poke:1,sp_care:1,sp_toggle:1,sp_mini:1,sp_tab:1,sp_jump:1,sp_hide:1,sp_chat_clr:1,qsave:1,sv_open:1,sv_close:1,sv_slim:1,sv_dl:1,sv_link:1,sv_link_clr:1,sv_share:1,sv_load:1,sv_del:1,sv_leg:1,sv_imp_txt:1,sv_confirm:1,sv_cancel:1,gd_open:1,gd_tab:1,gd_close:1,gd_start_onboard:1,gd_skip_onboard:1,gd_start_wn:1,gd_next:1,gd_prev:1,gd_tour_end:1,gd_jump:1,adm_cls:1,det_open:1,det_cls:1,cr_pick_open:1,cr_pick_sel:1,cr_pick_flt:1,cr_pick_cls:1,ad_tab:1,ad_cat:1,ad_rar:1,ad_qset:1,sect_panel:1,sect_view:1,sect_wide:1,sect_zoom:1,pt_sel:1,pt_chat_clr:1,noop:1};
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-a]');if(!t||t.disabled)return;
   const a=t.dataset.a;if(a==='noop')return;if(a==='adm_ok'){verifyAdminPwd();return}
