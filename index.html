@@ -5404,7 +5404,7 @@ const rewardIntegrationService={
     x.simChron=Array.isArray(x.simChron)?x.simChron:[];
     const tl=Array.isArray(m.tl)?m.tl:[],keys=tl.filter(n=>n.kind!=='normal'),rest=tl.filter(n=>n.kind==='normal');
     const hl=(keys.length>=18?keys.slice(-18):tl.slice(-18));
-    x.simChron.unshift({id:m.id,t:Date.now(),world:m.world||'pham',origin:m.origin||'tan',ending:eId,g:GR[r.gi],score:r.score,peakRl:m.peakRl||m.rl,age:m.age,rewinds:m.rewindsUsed||0,good:m.good,evil:m.evil,dead:m.dead||'',highlights:hl});
+    x.simChron.unshift({id:m.id,t:Date.now(),world:m.world||'pham',origin:m.origin||'tan',ending:eId,gi:r.gi,g:GR[r.gi],score:r.score,peakRl:m.peakRl||m.rl,age:m.age,life:m.life,rewinds:m.rewindsUsed||0,good:m.good,evil:m.evil,dead:m.dead||'',highlights:hl});
     x.simChron=x.simChron.slice(0,12);
     x.gfRuns=(x.gfRuns||0)+1;
     x.van+=r.gi;x.nq+=m.good;x.ng+=m.evil;
@@ -11542,7 +11542,7 @@ const A={
   sim_w:x=>rewardIntegrationService.setWorld(s,x),sim_o:x=>rewardIntegrationService.setOrigin(s,x),
   sim_rw:x=>rewardIntegrationService.rewind(s,x),
   sim_codex:()=>{ui.simModal=ui.simModal==='codex'?null:'codex'},
-  sim_chron:x=>{ui.simModal='chron';ui.simChronId=x||((s.simChron&&s.simChron[0]&&s.simChron[0].id)||'')},
+  sim_chron:x=>{const id=x||((s.simChron&&s.simChron[0]&&s.simChron[0].id)||'');ui.simModal={type:'chron',id};ui.simChronId=id},
   sim_mcls:()=>{ui.simModal=null},
   sim_tlflt:x=>{ui.simTlFlt=x==='key'?'key':'all'},
   sim_copy:x=>{const c=(s.simChron||[]).find(k=>k.id===x)||(s.simChron&&s.simChron[0]);if(!c)return;const w=worldOf(c.world),o=originOf(c.origin),e=SIM_ENDINGS.find(k=>k.id===c.ending);const txt=`【Biên Niên Sử · ${s.name}】\nThế giới: ${w.n} | Khai cục: ${o.n}\nKết cục: ${e?e.n:c.ending} (Hạng ${c.g} · Điểm ${c.score} · Đỉnh ${REALMS[c.peakRl||0]} · Tuổi ${c.age})\n`+(c.highlights||[]).map(n=>`• [${n.age} tuổi] ${n.text}`).join('\n');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).catch(()=>{});say('📋 Đã sao chép Biên Niên Sử vào clipboard!')},
