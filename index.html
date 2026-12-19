@@ -507,7 +507,17 @@ button.ab-sm{padding:4px 8px;font-size:11.5px}
 .sim-chron-box{width:min(840px,96vw);max-height:88vh;overflow-y:auto}
 .sim-chron-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
 .sim-chron-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin:8px 0}
-@media(max-width:740px){.sim-worlds,.sim-origins,.sim-acts,.sim-codex-grid{grid-template-columns:1fr 1fr}.sim-banner-img{height:98px}.sim-npc-card{align-items:flex-start}}
+.sim-cw-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:11px;border:1px solid color-mix(in srgb,#a855f7 45%,var(--ln));background:rgba(15,23,42,.82);color:#cbd5e1}
+.sim-cw-tag.on{border-color:#c084fc;color:#f3e8ff;background:linear-gradient(135deg,rgba(168,85,247,.26),rgba(56,189,248,.16));box-shadow:0 0 10px rgba(168,85,247,.25)}
+.sim-ev-cw{border-left:3px solid #c084fc;background:linear-gradient(135deg,rgba(88,28,135,.24),rgba(14,116,144,.12) 45%,var(--pn) 75%)}
+.sim-cw-char{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px;border-radius:10px;background:rgba(15,10,32,.78);border:1px solid color-mix(in srgb,#c084fc 50%,var(--ln))}
+.sim-cw-char img{width:52px;height:52px;border-radius:9px;object-fit:cover;image-rendering:pixelated;border:1px solid #c084fc;background:#050812;flex-shrink:0}
+.sim-tl-item.tl-cross{--tlc:#c084fc;border-color:rgba(192,132,252,.45);background:linear-gradient(135deg,rgba(88,28,135,.16),var(--in))}
+.sim-cw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.sim-cw-card{padding:10px 11px;border-radius:10px;border:1px solid var(--ln);background:var(--in);display:flex;flex-direction:column;gap:6px}
+.sim-cw-card.on{border-color:color-mix(in srgb,#c084fc 68%,var(--ln));background:color-mix(in srgb,#a855f7 10%,var(--in))}
+.sim-cw-card.lk{opacity:.62}
+@media(max-width:740px){.sim-worlds,.sim-origins,.sim-acts,.sim-codex-grid{grid-template-columns:1fr 1fr}.sim-cw-grid{grid-template-columns:1fr}.sim-banner-img{height:98px}.sim-npc-card,.sim-cw-char{align-items:flex-start}}
 @media(max-width:480px){.sim-worlds,.sim-origins,.sim-acts,.sim-codex-grid{grid-template-columns:1fr}}
 /* Floating Tinh Linh Global */
 .sp-float{position:fixed;right:16px;bottom:16px;z-index:48;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
@@ -6696,6 +6706,8 @@ function vKt(){
   const bestG=s.best>=0&&GR[s.best]?GR[s.best]:'—';
   const bubbleTxt=ui.spLine||spiritService.contextGreeting(s);
   const codex=s.simCodex||{endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{}};
+  const stNow=characterStatsService.compute(s);
+  const effGf=Math.round((stNow.effGf!=null?stNow.effGf:(s.gfBuff||0))*100),rawGf=Math.round((s.gfBuff||0)*100);
   const codexCnt=SIM_ENDINGS.filter(e=>codex.endings&&codex.endings[e.id]).length;
   const chronCnt=(s.simChron||[]).length;
   const baguaSvg=`<svg class="kt-bagua" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4"/><polygon points="60,8 105,34 105,86 60,112 15,86 15,34" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="60" cy="60" r="34" stroke="currentColor" stroke-width="1" opacity=".75"/></svg>`;
@@ -6720,7 +6732,7 @@ function vKt(){
         </div>
         <div class="kt-bubble"><b>${esc(sp.name)}:</b> «${esc(bubbleTxt)}»</div>
         <div class="kt-kpis">
-          <div class="kt-kpi"><span>Đạo Quả Toàn Chỉ Số</span><b class="ok">+${Math.round((s.gfBuff||0)*100)}%</b></div>
+          <div class="kt-kpi"><span>Đạo Quả Toàn Chỉ Số</span><b class="ok">+${effGf}%${rawGf!==effGf?` <span class="mu" style="font-size:10.5px;font-weight:400">(gốc +${rawGf}%)</span>`:''}</b></div>
           <div class="kt-kpi"><span>Kháng Uy Áp Cảnh Giới</span><b class="ok">-${Math.round((s.gfSup||0)*100)}%</b></div>
           <div class="kt-kpi"><span>Số Kiếp &amp; Đỉnh Cao</span><b>${s.gfRuns||0} kiếp · ${bestG}</b></div>
           <div class="kt-kpi"><span>Thân Mật Tinh Linh</span><b>Cấp ${lv}/5 (${spiritService.lvName(s)})</b></div>
@@ -6743,12 +6755,15 @@ function vKt(){
     const rwCap=rewardIntegrationService.rewindCap(s);
     const worldsH=SIM_WORLDS.map(w=>{
       const unl=rewardIntegrationService.worldUnlocked(s,w.id),on=selW.id===w.id,wf=rewardIntegrationService.feeFor(s,w.id);
+      const cwInfo=typeof rewardIntegrationService.crossLinksForWorld==='function'?rewardIntegrationService.crossLinksForWorld(s,w.id):{all:[],unlocked:[]};
+      const cwBadge=(cwInfo.all&&cwInfo.all.length)?`<div style="font-size:10.5px;color:${cwInfo.unlocked.length?'#e9d5ff':'var(--mu)'}">${cwInfo.unlocked.length>0?'🌌':'🔒'} ${cwInfo.unlocked.length}/${cwInfo.all.length} Bí Mật Liên Giới</div>`:'';
       return`<div class="sim-wcard ${on?'on':''} ${unl?'':'lk'}" style="--wc:${w.c||'#38bdf8'}" data-a="sim_w" data-x="${w.id}">
         ${simWorldImg(w,'sim-wimg')}
         <div class="sim-wcard-bd">
           <div class="sim-wcard-top"><b>${w.ic||''} ${esc(w.n||w.id)}</b><span class="sim-wcard-tag">${esc(w.tag||'')}</span></div>
           <div class="mu" style="font-size:11.5px;line-height:1.35">${esc(w.d||'')}</div>
           <div class="mu" style="font-size:11px;margin-top:auto">Tu vi ×${w.xpMul} · Điểm ×${w.scoreMul}${w.sandBonus?` · +${w.sandBonus} Sa`:''}</div>
+          ${cwBadge}
           <div style="font-size:11px;font-weight:700;color:${unl?'#fde68a':'#fb7185'}">${unl?(on?'✔ Đang chọn · ':'')+wf.toLocaleString('vi-VN')+' 💎':'🔒 '+esc(w.reqTxt||'Chưa mở')}</div>
         </div>
       </div>`;
@@ -6775,7 +6790,7 @@ function vKt(){
     const wObj=SIM_WORLDS.find(w=>w.id===m.world)||SIM_WORLDS[0],oObj=SIM_ORIGINS.find(o=>o.id===m.origin)||SIM_ORIGINS[0];
     const rwBanner=m.canRewindDeath&&(m.rewindsLeft||0)>0&&m.snaps&&m.snaps.length?`<div class="sim-rw-banner"><div><b>⏳ Nghịch Chuyển Thời Không · Còn ${m.rewindsLeft} lần Hồi Tố!</b><div class="mu">Ngươi vừa ngã xuống trước thời hạn — có thể quay về mốc ${m.snaps[m.snaps.length-1].age} tuổi để sửa đổi vận mệnh.</div></div>${btn('sim_rw','','⏳ Hồi Tố Cứu Kiếp')}</div>`:'';
     const endCard=ed?`<div class="card r${ed.r||0}" style="--rc:${RC[ed.r||0]||'#fbbf24'};margin:8px 0"><div class="row" style="align-items:center;flex-wrap:wrap;gap:6px"><b>${ed.ic||'📜'} Kết Cục: ${esc(ed.n||ed.id)}</b>${r.newEnding?'<span class="c-bdg on">✨ MỚI MỞ KHÓA!</span>':''}</div><div class="mu">${esc(ed.d||'')}</div></div>`:'';
-    b=`${rwBanner}<div class="pn"><div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0">${m.dead?'Tử vong ('+esc(m.dead)+')':m.age>=m.life?'Thọ tận ở '+m.age+' tuổi':''}${m.br?' · Nhánh Vận Mệnh Mới':''}</h3><div class="mu">${wObj.ic||''} ${esc(wObj.n||wObj.id)} · ${oObj.ic||''} ${esc(oObj.n||oObj.id)} · Đỉnh: <b>${REALMS[m.peakRl||m.rl||0]}</b> · Hồi Tố: ${m.rewindsUsed||0}</div><div class="mu">Điểm tổng kết: <b>${r.score}</b> · Nhiệm vụ đạt: ${r.q.join('; ')||'không'}</div></div><span class="kt-grade ${gc}">Hạng ${gd}</span></div>${endCard}<div style="margin-top:6px">Giữ lại thiên phú: ${r.kept.map(t=>'<span class="chip">'+esc(TD[t].n)+'</span>').join(' ')||'<span class="mu">không có</span>'}</div><div class="mu">Thiên phú bị mất do chưa đủ hạng: ${m.pick.filter(t=>!r.kept.includes(t)).map(t=>TD[t].n).join(', ')||'không'}</div><div style="margin-top:4px">Di sản khả dụng: <b>${r.xp.toLocaleString('vi-VN')}</b> tu vi, <b>${r.stones.toLocaleString('vi-VN')}</b> linh thạch${r.worldSand?`, <b class="ok">+${r.worldSand} Ngộ Đạo Sa</b>`:''}, ${r.items.map(i=>ID[i].n).join(', ')}${r.tech?', công pháp '+QD[r.tech].n:''}</div><div class="bt">${legacyUI(m)}</div></div>`;
+    b=`${rwBanner}<div class="pn"><div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0">${m.dead?'Tử vong ('+esc(m.dead)+')':m.age>=m.life?'Thọ tận ở '+m.age+' tuổi':''}${m.br?' · Nhánh Vận Mệnh Mới':''}</h3><div class="mu">${wObj.ic||''} ${esc(wObj.n||wObj.id)} · ${oObj.ic||''} ${esc(oObj.n||oObj.id)} · Đỉnh: <b>${REALMS[m.peakRl||m.rl||0]}</b> · Hồi Tố: ${m.rewindsUsed||0}</div><div class="mu">Điểm tổng kết: <b>${r.score}</b> · Nhiệm vụ đạt: ${r.q.join('; ')||'không'}</div></div><span class="kt-grade ${gc}">Hạng ${gd}</span></div>${endCard}<div style="margin-top:6px">Giữ lại thiên phú: ${r.kept.map(t=>'<span class="chip">'+esc(TD[t].n)+'</span>').join(' ')||'<span class="mu">không có</span>'}</div><div class="mu">Thiên phú bị mất do chưa đủ hạng: ${m.pick.filter(t=>!r.kept.includes(t)).map(t=>TD[t].n).join(', ')||'không'}</div><div style="margin-top:4px">Di sản khả dụng: <b>${(r.stones||0).toLocaleString('vi-VN')}</b> linh thạch${r.worldSand?`, <b class="ok">+${r.worldSand} Ngộ Đạo Sa</b>`:''}${r.pbGain?`, <b class="ok">+${Math.round(r.pbGain*100)}% Bảo hộ đột phá</b>`:''}${r.items&&r.items.length?', '+r.items.map(i=>ID[i].n).join(', '):''}${r.tech?', công pháp '+QD[r.tech].n:''}</div><div class="bt">${legacyUI(m)}</div></div>`;
   }
   const histH=s.hist.length?`<div class="kt-hist-list">${s.hist.map(h=>{
     const gc=h.g==='SSS'?'g-sss':h.g==='SS'?'g-ss':h.g==='S'?'g-s':h.g==='A'?'g-a':'';
@@ -6783,7 +6798,7 @@ function vKt(){
     const oObj=h.origin?SIM_ORIGINS.find(o=>o.id===h.origin):null;
     const edObj=h.ending?SIM_ENDINGS.find(e=>e.id===h.ending):null;
     const hasChron=h.id&&(s.simChron||[]).some(c=>c.id===h.id);
-    return`<div class="kt-hist-item"><span class="kt-grade ${gc}">${esc(h.g)}</span><div style="flex:1;min-width:210px"><div><b>Điểm ${h.score}</b> · +${h.xp.toLocaleString('vi-VN')} tu vi${h.peakRl!=null?' · '+REALMS[h.peakRl]:''}${h.rewinds?' · ⏳'+h.rewinds:''}${h.ai?' · 🔮 '+h.ai+' Thiên Cơ':''}</div><div class="mu" style="font-size:11.5px">${wObj?wObj.ic+' '+esc(wObj.n)+' · ':''}${oObj?esc(oObj.n)+' · ':''}${edObj?edObj.ic+' '+esc(edObj.n)+' · ':''}${new Date(h.t).toLocaleString('vi-VN')}</div></div><div class="bt" style="margin:0">${(h.tal&&h.tal.length)?h.tal.map(t=>`<span class="chip">${esc(t)}</span>`).join(''):'<span class="mu">không giữ thiên phú</span>'}${hasChron?`<button class="chip" data-a="sim_chron" data-x="${esc(h.id)}">📖 Đọc</button>`:''}</div></div>`;
+    return`<div class="kt-hist-item"><span class="kt-grade ${gc}">${esc(h.g)}</span><div style="flex:1;min-width:210px"><div><b>Điểm ${h.score}</b>${h.xp>0?' · +'+h.xp.toLocaleString('vi-VN')+' tu vi':''}${h.stones>0?' · +'+h.stones.toLocaleString('vi-VN')+' 💎':''}${h.peakRl!=null?' · '+REALMS[h.peakRl]:''}${h.rewinds?' · ⏳'+h.rewinds:''}${h.ai?' · 🔮 '+h.ai+' Thiên Cơ':''}</div><div class="mu" style="font-size:11.5px">${wObj?wObj.ic+' '+esc(wObj.n)+' · ':''}${oObj?esc(oObj.n)+' · ':''}${edObj?edObj.ic+' '+esc(edObj.n)+' · ':''}${new Date(h.t).toLocaleString('vi-VN')}</div></div><div class="bt" style="margin:0">${(h.tal&&h.tal.length)?h.tal.map(t=>`<span class="chip">${esc(t)}</span>`).join(''):'<span class="mu">không giữ thiên phú</span>'}${hasChron?`<button class="chip" data-a="sim_chron" data-x="${esc(h.id)}">📖 Đọc</button>`:''}</div></div>`;
   }).join('')}</div>`:'<span class="mu">Chưa có kiếp mô phỏng nào.</span>';
   return stage+aiPanel()+b+`<div class="pn"><h3>📜 Sổ Nhân Quả (Lịch Sử Mô Phỏng)</h3>${histH}</div>`;
 }
@@ -6825,12 +6840,15 @@ function runUI(m){
     const nImg=typeof SIM_NPC_IMG!=='undefined'&&SIM_NPC_IMG[n.id];
     return`<span class="sim-npc-mini">${nImg?`<img src="${nImg}" alt="${esc(n.n)}">`:'<span>👤</span>'}${esc(n.n)} <b>${m.bond[n.id]}</b></span>`;
   }).join('');
+  const cwList=typeof CROSS_WORLD_LINKS!=='undefined'?CROSS_WORLD_LINKS:[];
+  const cwStrip=(m.cwActive&&m.cwActive.length)?`<div class="bt" style="margin-top:5px"><span class="mu">🌌 Cộng Hưởng Liên Giới:</span>${m.cwActive.map(lid=>{const lk=cwList.find(x=>x.id===lid);const done=m.cwDone&&m.cwDone[lid];return`<span class="sim-cw-tag ${done?'on':''}" title="${esc(lk&&lk.desc||'')}">${lk?lk.ic||'🌌':'🌌'} ${esc(lk?lk.n:lid)}${done?' ✓':''}</span>`}).join('')}</div>`:'';
   const statusStrip=`<div class="pn" style="padding:9px 12px">
     ${m.spSaveMsg?`<div class="ok" style="margin-bottom:6px">✨ <b>${esc(sp.name)}</b> đã kích hoạt <b>Linh Châu Hộ Mệnh</b> cứu ngươi khỏi tử kiếp «${esc(m.spSaveMsg)}»!</div>`:''}
     <div class="row" style="flex-wrap:wrap;gap:8px"><span>Thể trạng: <b class="${m.st==='ok'?'ok':'bad'}">${SL[m.st]}</b></span><span class="mu">Túi (${m.bag.length}/8): ${m.bag.map(bn).join(', ')||'trống'}</span></div>
     ${m.st==='hurt'?'<div class="mu bad">Trọng thương làm tăng mạnh nguy cơ tử vong khi ra ngoài. Hãy Bế Quan để chữa trị.</div>':''}
     ${!m.cal.done&&m.cal.age-m.age<=6?'<div class="warn">⚠ Linh cảm có đại kiếp sắp ập đến...</div>':''}
     <div class="mu" style="margin-top:4px">Dấu ấn: ${Object.keys(m.flags).map(f=>`<span class="chip">${esc(FL[f]||f)}</span>`).join(' ')||'chưa có'}</div>
+    ${cwStrip}
     ${m.aiSummary?`<div class="mu" style="margin-top:3px">🧠 Trí nhớ Thiên Cơ: <i>${esc(m.aiSummary)}</i></div>`:''}
     <div class="bt" style="margin-top:5px">${npBonds||'<span class="mu">Hảo cảm NPC: chưa quen ai</span>'}</div>
   </div>`;
@@ -6862,9 +6880,19 @@ function runUI(m){
     h+=`<div class="pn"><h3>Hành động năm nay</h3><div class="sim-acts">${acts.map(([x,l,d,dis])=>`<div class="sim-act-card"><div><b>${l}</b><div class="mu" style="margin-top:3px">${d}</div></div><div class="bt" style="margin-bottom:0">${btn('sa',x,'Chọn',dis||ui.aiBusy)}</div></div>`).join('')}</div></div>`;
   }
   else{
-    const evCls=m.cur&&m.cur.k?'sim-ev-cal':m.ch?'sim-ev-ch':'sim-ev-box';
-    const npcCard=m.cur&&m.cur.npc?simNpcCard(m.cur.npc,m.bond&&m.bond[m.cur.npc]):'';
-    h+=`<div class="pn ${evCls}"><h3>${m.cur&&m.cur.k?'⚡ Đại Kiếp Giáng Lâm':m.ch?'📜 Tuyến Truyện Nhân Quả':'Biến cố'}</h3>${npcCard}<p class="mu"><i>${esc(m.cur.pre||'')}</i></p><p>${e[0]}</p><div class="bt">${btn('sc',0,e[1][0])}${btn('sc',1,e[2][0])}${e.hid?btn('sc',2,'✨ '+e.hid):e.lock||''}</div></div>`;
+    const isCw=!!(m.cur&&m.cur.cw);
+    const evCls=isCw?'sim-ev-cw':m.cur&&m.cur.k?'sim-ev-cal':m.ch?'sim-ev-ch':'sim-ev-box';
+    let npcCard='';
+    if(isCw){
+      const cwImg=m.cur.npc&&typeof SIM_NPC_IMG!=='undefined'&&SIM_NPC_IMG[m.cur.npc];
+      const cwAv=cwImg?`<img src="${cwImg}" alt="${esc(m.cur.charName||'')}">`:`<div class="sim-npc-av sim-npc-av-fb">🌌</div>`;
+      npcCard=`<div class="sim-cw-char">${cwAv}<div><div><b>${esc(m.cur.charName||'Hư Ảnh Cổ Nhân')}</b> <span class="sim-cw-tag on">🌌 Bí Mật Liên Giới</span></div><div class="mu" style="font-size:11.5px">${esc(m.cur.charTitle||'Giao Thoa Chư Thiên')}</div></div></div>`;
+    }else{
+      npcCard=m.cur&&m.cur.npc?simNpcCard(m.cur.npc,m.bond&&m.bond[m.cur.npc]):'';
+    }
+    const evBody=isCw&&m.cur.d?esc(m.cur.d):e[0];
+    const hidBtn=e.hid?(isCw?btn('sc',2,'🌌 '+e.hid):btn('sc',2,'✨ '+e.hid)):(e.lock||'');
+    h+=`<div class="pn ${evCls}"><h3>${isCw?'🌌 Cơ Duyên Liên Giới':m.cur&&m.cur.k?'⚡ Đại Kiếp Giáng Lâm':m.ch?'📜 Tuyến Truyện Nhân Quả':'Biến cố'}</h3>${npcCard}<p class="mu"><i>${esc(m.cur.pre||'')}</i></p><p>${evBody}</p><div class="bt">${btn('sc',0,e[1][0])}${btn('sc',1,e[2][0])}${hidBtn}</div></div>`;
   }
   const flt=ui.simTlFlt||'all',tlRaw=m.tl||[],snaps=m.snaps||[];
   const tlItems=tlRaw.filter(it=>flt==='all'||(it.kind&&it.kind!=='normal')).slice().reverse();
@@ -6876,24 +6904,50 @@ function runUI(m){
   return h+`<div class="pn"><div class="row" style="align-items:center;flex-wrap:wrap;gap:6px"><h3 style="margin:0">⏳ Dòng Thời Gian Cuộc Đời</h3><div class="bt" style="margin:0"><button class="chip ${flt==='all'?'on':''}" data-a="sim_tlflt" data-x="all">Tất cả (${tlRaw.length})</button><button class="chip ${flt==='key'?'on':''}" data-a="sim_tlflt" data-x="key">⭐ Bước ngoặt</button></div></div>${snapPills}${tlH}</div>`;
 }
 
-const LG=[['xp','Truyền Thừa Tu Vi'],['en','Kinh nghiệm chiến đấu & lĩnh ngộ'],['ky','Kỳ ngộ & thiên phú bản mệnh'],['gf','Đạo Quả Bàn Tay Vàng (Phá Giới & Tẩy Cốt)']];
-function lgText(m,k){const r=m.res;if(k==='xp')return'+'+r.xp.toLocaleString('vi-VN')+' tu vi, +'+r.stones.toLocaleString('vi-VN')+' linh thạch';if(k==='en')return'Thành thạo mọi công pháp +'+10*(r.gi+1)+', ngộ tính và tâm cảnh gốc +'+(1+Math.floor(r.gi/3))+'; phá bình cảnh nếu đang kẹt ở tầng 9, xóa tâm ma';if(k==='gf')return'+'+Math.round((r.gfBuffGain||.04)*100)+'% toàn chỉ số vĩnh viễn, +1 năm thuộc tính gốc (Thể/Linh/Ngộ/Thần/Tâm)'+(r.gfSupGain?', +5% Kháng Uy Áp Cảnh Giới':'')+(r.washChance?`, ${Math.round(r.washChance*100)}% Tẩy Cốt nâng Linh Căn/Đạo Thể`:'');return'Giữ thiên phú: '+(r.kept.map(t=>TD[t].n).join(', ')||'(không đủ hạng)')+'; '+r.items.length+' vật phẩm'+(r.tech?', bí tịch '+QD[r.tech].n:'')}
+const LG=[['en','Kinh Nghiệm Chiến Đấu & Lĩnh Ngộ'],['ky','Kỳ Ngộ, Bảo Vật & Thiên Phú Bản Mệnh'],['gf','Đạo Quả Bàn Tay Vàng (Phá Giới & Tẩy Cốt)']];
+function lgText(m,k){const r=m.res;if(k==='en')return'Thành thạo mọi công pháp +'+10*(r.gi+1)+', ngộ tính và tâm cảnh gốc +'+(1+Math.floor(r.gi/3))+(r.pbGain?`, +${Math.round(r.pbGain*100)}% bảo hộ đột phá`:'')+'; phá bình cảnh nếu đang kẹt ở tầng 9, xóa tâm ma';if(k==='gf')return'+'+Math.round((r.gfBuffGain||.04)*100)+'% toàn chỉ số vĩnh viễn (có ngưỡng giảm dần hiệu lực), +1 năm thuộc tính gốc (Thể/Linh/Ngộ/Thần/Tâm)'+(r.gfSupGain?', +5% Kháng Uy Áp Cảnh Giới':'')+(r.washChance?`, ${Math.round(r.washChance*100)}% Tẩy Cốt nâng Linh Căn/Đạo Thể`:'');return'Giữ thiên phú: '+(r.kept.map(t=>TD[t].n).join(', ')||'(không đủ hạng)')+'; +'+((r.stones||0).toLocaleString('vi-VN'))+' linh thạch, '+r.items.length+' vật phẩm'+(r.tech?', bí tịch '+QD[r.tech].n:'')}
 function legacyUI(m){
   const n=(s.kt>=3||(m.res&&m.res.gi>=5))?2:1;
-  let h='<div class=\'mu\'>Chọn tối đa '+n+' trong 4 di sản (Kim Thủ Chỉ cấp 3+ hoặc đạt hạng S+ được chọn 2). Món không chọn sẽ mất.</div>'+LG.map(l=>{const on=m.lg.includes(l[0]);return '<div class=\'card r'+(on?4:0)+'\' style=\'--rc:'+(on?'#fbbf24':'#555')+';margin:6px 0\'><b>'+l[1]+'</b><div class=\'mu\'>'+lgText(m,l[0])+'</div><div class=\'bt\'>'+btn('lg',l[0],on?'Bỏ chọn':'Chọn')+'</div></div>'}).join('')+btn('claim','','Chốt di sản (một lần)',!m.lg.length);
+  let h='<div class=\'mu\'>Chọn tối đa '+n+' trong 3 di sản (Kim Thủ Chỉ cấp 3+ hoặc đạt hạng S+ được chọn 2). Kim Thủ Chỉ không trực tiếp ban Tu Vi — món không chọn sẽ mất.</div>'+LG.map(l=>{const on=m.lg.includes(l[0]);return '<div class=\'card r'+(on?4:0)+'\' style=\'--rc:'+(on?'#fbbf24':'#555')+';margin:6px 0\'><b>'+l[1]+'</b><div class=\'mu\'>'+lgText(m,l[0])+'</div><div class=\'bt\'>'+btn('lg',l[0],on?'Bỏ chọn':'Chọn')+'</div></div>'}).join('')+btn('claim','','Chốt di sản (một lần)',!m.lg.length);
   if(m.res.gi>=5&&m.bag&&m.bag.length)h+='<div class="mu" style="width:100%">Hạng A trở lên: nếu chọn «Kỳ ngộ», được mang thêm 1 món trong Túi Càn Khôn ra ngoài:</div>'+m.bag.map((b,i)=>`<div class="row" style="width:100%"><span>${esc(bn(b))}</span>${btn('lgb',i,(m.lb||0)===i?'✔ Đã chọn':'Chọn')}</div>`).join('');
   return h;
 }
 function simModalHTML(){
   if(!ui.simModal||!s)return'';
   if(ui.simModal==='codex'){
-    const cod=s.simCodex||{endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{}},endMap=cod.endings||{};
+    const cod=s.simCodex||{endings:{},worlds:{},origins:{},totalRewinds:0,milestones:{},crossLinks:{}},endMap=cod.endings||{},cwMap=cod.crossLinks||{};
     const cnt=SIM_ENDINGS.filter(e=>endMap[e.id]).length,pct=Math.round(cnt/Math.max(1,SIM_ENDINGS.length)*100);
-    const cards=SIM_ENDINGS.map(e=>{
-      const on=!!endMap[e.id],rc=RC[e.r||0]||'#94a3b8';
-      return`<div class="sim-codex-card ${on?'on':'lk'}" style="--rc:${rc}"><div class="row" style="align-items:center"><b>${on?(e.ic||'📜'):'🔒'} ${esc(e.n||e.id)}</b><span class="c-bdg" style="border-color:${rc};color:${rc}">${on?'Đã mở':'Khóa'}</span></div><div class="mu" style="font-size:11.5px;line-height:1.38">${esc(e.d||'Chưa khám phá kết cục này.')}</div></div>`;
-    }).join('');
-    return`<div class="modal-bg" data-a="sim_mcls"><div class="modal-box sim-chron-box" data-a="noop"><div class="row" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">📖 Đồ Giám Kết Cục Chư Thiên (${cnt}/${SIM_ENDINGS.length})</h3><button data-a="sim_mcls">✕</button></div><div class="bar"><i style="width:${pct}%"></i></div><div class="mu" style="margin-top:6px">Mỗi kết cục mở lần đầu thưởng vĩnh viễn <b>+1% Đạo Quả</b> &amp; <b>+1 Khí Vận</b> (mốc 4/8/12 thưởng thêm Linh Thạch &amp; Ngộ Đạo Sa). Đã tích lũy: <b class="ok">+${cnt}% Đạo Quả</b> · Thế giới: ${Object.keys(cod.worlds||{}).length}/${SIM_WORLDS.length} · Khai cục: ${Object.keys(cod.origins||{}).length}/${SIM_ORIGINS.length} · Hồi Tố: ${cod.totalRewinds||0}.</div><div class="sim-codex-grid">${cards}</div></div></div>`;
+    const cwAll=typeof CROSS_WORLD_LINKS!=='undefined'?CROSS_WORLD_LINKS:[];
+    const cwCnt=cwAll.filter(lk=>cwMap[lk.id]&&cwMap[lk.id].count>0).length;
+    const tab=ui.codexTab==='links'?'links':'endings';
+    const tabsH=`<div class="bt" style="margin:8px 0 4px"><button class="chip ${tab==='endings'?'on':''}" data-a="sim_ctab" data-x="endings">🏆 ${SIM_ENDINGS.length} Kết Cục (${cnt}/${SIM_ENDINGS.length})</button><button class="chip ${tab==='links'?'on':''}" data-a="sim_ctab" data-x="links">🌌 Liên Kết Đa Thế Giới (${cwCnt}/${cwAll.length||8})</button></div>`;
+    let bodyH='';
+    if(tab==='links'){
+      const cwCards=cwAll.map(lk=>{
+        const doneInfo=cwMap[lk.id],activated=!!(doneInfo&&doneInfo.count>0);
+        const reqList=lk.reqEndings||[],reqOk=reqList.every(eid=>!!endMap[eid]);
+        const stBadge=activated?`<span class="c-bdg on">✨ Đã Kích Hoạt${doneInfo.count>1?' ('+doneInfo.count+'×)':''}</span>`:reqOk?`<span class="c-bdg" style="border-color:#c084fc;color:#e9d5ff">🔓 Đã Mở Khóa</span>`:`<span class="c-bdg">🔒 Chưa Mở Khóa</span>`;
+        const npcImg=lk.npc&&typeof SIM_NPC_IMG!=='undefined'&&SIM_NPC_IMG[lk.npc];
+        const av=npcImg?`<img class="sim-npc-av" src="${npcImg}" alt="${esc(lk.charName||'')}" style="width:44px;height:44px">`:`<div class="sim-npc-av sim-npc-av-fb" style="width:44px;height:44px">🌌</div>`;
+        const reqNames=reqList.map(eid=>{const eo=SIM_ENDINGS.find(x=>x.id===eid);return eo?(eo.ic||'')+' '+eo.n:eid;}).join(', ')||lk.fromLabel||'—';
+        const tgtNames=(lk.targetWorlds||[]).map(wid=>{const wo=SIM_WORLDS.find(x=>x.id===wid);return wo?(wo.ic||'')+' '+wo.n:wid;}).join(', ')||'—';
+        return`<div class="sim-cw-card ${activated||reqOk?'on':'lk'}">
+          <div class="row" style="align-items:center;justify-content:space-between;gap:6px"><b>${lk.ic||'🌌'} ${esc(lk.n||lk.id)}</b>${stBadge}</div>
+          <div style="display:flex;align-items:center;gap:8px">${av}<div style="min-width:0"><div style="font-size:12px"><b>${esc(lk.charName||'Hư Ảnh Cổ Nhân')}</b></div><div class="mu" style="font-size:11px">${esc(lk.charTitle||'')}</div></div></div>
+          <div class="mu" style="font-size:11px">📜 Yêu cầu kết cục: <b>${esc(reqNames)}</b></div>
+          <div class="mu" style="font-size:11px">🌍 Thế giới cộng hưởng: <b>${esc(tgtNames)}</b></div>
+          <div class="mu" style="font-size:11.5px;line-height:1.38">${reqOk||activated?esc(lk.desc||''):'🔒 Mở khóa kết cục tiền đề để thấu thị bí mật liên giới này.'}</div>
+        </div>`;
+      }).join('');
+      bodyH=`<div class="mu" style="margin-top:6px">Đạt các Kết Cục tại một thế giới sẽ gieo mầm nhân quả sang thế giới khác, mở khóa <b>Cơ Duyên Liên Giới</b> và lựa chọn ẩn đặc biệt.</div><div class="sim-cw-grid">${cwCards||'<div class="mu">Chưa có dữ liệu liên kết đa thế giới.</div>'}</div>`;
+    }else{
+      const cards=SIM_ENDINGS.map(e=>{
+        const on=!!endMap[e.id],rc=RC[e.r||0]||'#94a3b8';
+        return`<div class="sim-codex-card ${on?'on':'lk'}" style="--rc:${rc}"><div class="row" style="align-items:center"><b>${on?(e.ic||'📜'):'🔒'} ${esc(e.n||e.id)}</b><span class="c-bdg" style="border-color:${rc};color:${rc}">${on?'Đã mở':'Khóa'}</span></div><div class="mu" style="font-size:11.5px;line-height:1.38">${esc(e.d||'Chưa khám phá kết cục này.')}</div></div>`;
+      }).join('');
+      bodyH=`<div class="bar"><i style="width:${pct}%"></i></div><div class="mu" style="margin-top:6px">Mỗi kết cục mở lần đầu thưởng vĩnh viễn <b>+1% Đạo Quả</b> &amp; <b>+1 Khí Vận</b> (mốc 4/8/12 thưởng thêm Linh Thạch &amp; Ngộ Đạo Sa). Đã tích lũy: <b class="ok">+${cnt}% Đạo Quả</b> · Thế giới: ${Object.keys(cod.worlds||{}).length}/${SIM_WORLDS.length} · Khai cục: ${Object.keys(cod.origins||{}).length}/${SIM_ORIGINS.length} · Hồi Tố: ${cod.totalRewinds||0}.</div><div class="sim-codex-grid">${cards}</div>`;
+    }
+    return`<div class="modal-bg" data-a="sim_mcls"><div class="modal-box sim-chron-box" data-a="noop"><div class="row" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">📖 Đồ Giám Chư Thiên</h3><button data-a="sim_mcls">✕</button></div>${tabsH}${bodyH}</div></div>`;
   }
   if(ui.simModal==='chron'||(ui.simModal&&ui.simModal.type==='chron')){
     const chrons=s.simChron||[];
