@@ -1,12 +1,16 @@
 # PROJECT STATUS — MÔ PHỎNG NHÂN SINH: NHÂN VẬT CHÍNH
 
-> **Phiên bản hiện tại:** v5.80 (`index.html`)  
-> **Cập nhật lần cuối:** 2026-11-27  
+> **Phiên bản hiện tại:** v5.81 (`index.html`)  
+> **Cập nhật lần cuối:** 2026-12-19  
 > **File chạy chính:** `index.html`  
 
 ---
 
 ## 1. ĐÃ HOÀN THÀNH (DONE)
+- **v5.81 — Đại Tu Kim Thủ Chỉ (Nhịp 2): Chư Thiên Mô Phỏng, Hồi Tố Thời Gian, Đồ Giám Kết Cục & Giao Diện Trực Quan:**
+  - **Chư Thiên Mô Phỏng (`SIM_WORLDS`, `SIM_ORIGINS`, `TH[13]`, `WORLD_EVT`, `CH`):** Bổ sung 4 Thế Giới (*Phàm Nhân Tu Tiên Giới, Thượng Cổ Kiếm Vực, Vạn Yêu Hắc Ám Kỷ, Tiên Ma Cổ Chiến Trường*) và 4 Khai Cục (*Tán Tu Cô Độc, Tông Môn Đệ Tử, Thế Gia Tử Đệ, Ma Đạo Tàn Hồn*), mở rộng bậc mô phỏng lên trọn vẹn 14 Cảnh Giới (`TH[0..13]`), thêm 12 Sự Kiện Thế Giới (`WORLD_EVT`) & 2 chuỗi 3 hồi (`c_kiemmo`, `c_tienma`).
+  - **⏳ Hồi Tố Thời Gian & Đồ Giám 12 Kết Cục (`takeSnap`, `rewind`, `SIM_ENDINGS`, `s.simCodex`, `s.simChron`):** Lưu checkpoint xuyên suốt kiếp mô phỏng (tối đa 3–4 lượt hồi tố/kiếp tùy Thân Mật & có thể cứu 1 lần tử vong sớm `canRewindDeath`); mở khóa Đồ Giám 12 Kết Cục với thưởng vĩnh viễn + Biên Niên Sử lưu hành trình và sao chép truyện; thêm thành tựu `sim_rewind`, `sim_codex`.
+  - **Giao Diện Trực Quan 16-bit & Thiên Cơ AI 2.0 (`SIM_WORLD_IMG`, `SIM_NPC_IMG`, `runUI`, `vKt`, `aiPanel`, `simModalHTML`, `AI_TONES`):** Nhúng offline 4 banner thế giới `480×200` WebP & 8 chân dung NPC `96×96` WebP; nâng cấp `vKt`/`runUI`/`simModalHTML` với Dòng Thời Gian trực quan (lọc *Tất cả / ⭐ Bước ngoặt* & hồi tố từng mốc), thẻ NPC 16-bit, modal Đồ Giám & Biên Niên Sử; Thiên Cơ AI 2.0 bổ sung 4 Tông Giọng (`AI_TONES`), `🎬 Chỉ Thị Đạo Diễn`, `🔄 Dệt Lại Biến Cố` và 3 chip gợi ý hành động.
 - **v5.80 — Nghi Thức Đột Phá Đại Cảnh Giới & Độ Kiếp 2D kiểu Bát Hoang Lục (Phương án A):**
   - Sân khấu Độ Kiếp 2D 3 Hồi (`TRIB_2D`, `trib2dModal()`, `.trb-wrap`, `#trib2dCv` `960x540`): **Hồi 1 (`DỊ TƯỢNG CỬU CHÂU`)** tụ linh khí & rung chấn, **Hồi 2 (`TỨ CỬU THIÊN KIẾP`)** né vòng cảnh báo đỏ & tia sét 3 đợt cùng **Đạo Lữ Hộ Pháp** & **Linh Thú Hỗ Trợ** với hotbar `WASD/Click-Giữ`, `Né [Space]` (Né Hoàn Hảo), `Thuẫn [G]`, `Đan [1]` và **Độ Kiếp Tự Động** (`trb_auto`), **Hồi 3 (`PHÁ ĐAN · KẾT ANH`)** cột sáng Kim Quang từ Vòng Xoáy Thiên Kiếp xuống Đài Liên Hoa Bát Quái.
   - 2 sprite 16-bit Pixel Art tách nền nhúng trực tiếp (`TRIB_VORTEX_IMG` `440×240`, `TRIB_LOTUS_IMG` `320×320`).
